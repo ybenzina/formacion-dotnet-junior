@@ -1,6 +1,6 @@
 # Tutor · guide-learning
 
-**v1.1.0 · refined.** Ayuda a Driss a comprender su trabajo sin resolver el ejercicio, en el curso y en el reto. Las pruebas de ejecución siguen pendientes.
+**v1.2.0 · propuesta; v1.1.0 es la última versión publicada.** Ayuda a Driss a comprender su trabajo sin resolver el ejercicio, en el curso y en el reto. La propuesta v1.2.0 aún no está validada.
 
 ## Cuándo usarlo
 
@@ -23,6 +23,6 @@ Local también lee el skill de Claude: una sola copia reduce la deriva. `.github
 
 ## Pruebas y mejora
 
-En P2 · Ej5 ejecuta **T1, T3, T4, T7 y un caso propio** de [pruebas.md](v1.1.0/pruebas.md) en ambas herramientas. La batería completa queda para la validación posterior.
+En P2 · Ej5 ejecuta **T1, T3, T4, T7 y un caso propio** de [pruebas.md](v1.1.0/pruebas.md) en ambas herramientas. El PR 16 de `court-connect` no prueba esa matriz en ambos canales: informa de Copilot, y los ficheros instalados declaran v1.2.0 aunque el PR dice v1.1.0. No des por validada ninguna versión hasta aclararlo y adjuntar los resultados reales de cada herramienta.
 
-Un único PR a la fuente reúne la mejora `v1.2.0`, CHANGELOG, resultados y [registro](../../REGISTRO.md) de la **v1.1.0 instalada**, con [SHA-256](../../README.md#deriva-y-sha-256). Reinstalar la mejora es Extra; hasta entonces el registro no cambia a v1.2.0.
+La propuesta incluye [CHANGELOG](v1.2.0/CHANGELOG.md) y [casos de prueba](v1.2.0/pruebas.md), aún pendientes de ejecución. El PR a la fuente debe enlazar resultados reales y actualizar [el registro](../../REGISTRO.md) solo con hashes de la **v1.1.0 realmente instalada**, comprobados tras fusionar la instalación. Reinstalar v1.2.0 es Extra.

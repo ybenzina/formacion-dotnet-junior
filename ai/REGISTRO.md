@@ -25,4 +25,6 @@ Primera instalación: `revisor-reto`, solicitada por Yamel y copiada en este rep
 
 En P2 · Ej5, el PR de mejora a la fuente incluye las filas de la **v1.1.0 ya instalada**. Proponer v1.2.0 no significa haberla instalado; el registro solo cambia cuando se reinstala de verdad.
 
+En la instalación de `court-connect` asociada al [PR 16](https://github.com/DeemSoft/court-connect/pull/16), el cuerpo del PR indica v1.1.0, pero los ficheros instalados declaran v1.2.0. No hay una instalación v1.1.0 comprobable allí; por tanto, no se añaden hashes para ese destino hasta reconciliar la versión y verificar los ficheros tras fusionar la instalación correcta.
+
 Por defecto, una copia aún en una rama de trabajo no se registra como instalada en la rama destino. La primera autoinstalación del revisor es la excepción acordada, y se extiende a las instalaciones de Yamel en este repo: se registran en este PR con la nota de efectividad pendiente y se vuelven a comprobar los hashes tras fusionarlo. No inventes fechas ni hashes. Una instalación no acredita por sí sola la validación del flujo.
