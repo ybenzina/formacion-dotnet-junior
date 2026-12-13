@@ -1,15 +1,28 @@
-# Publica en el canal de anuncios de Discord el resumen de una semana del curso.
+# Publica en Discord el resumen de una semana del curso.
 # El mensaje se genera desde curso/SemanaN/README.md: el repositorio sigue siendo la
 # única fuente de verdad y no hay que redactar ni mantener anuncios.
 #
+# Cada alumno tiene su canal privado de anuncios, para avisarle a su ritmo. En un canal
+# privado, @everyone solo avisa a quien tiene acceso: el alumno (y el mentor).
+#
 # Uso: pestaña Actions → «Anuncio de semana en Discord» → Run workflow.
 # Activa «prueba» para ver el mensaje en el resumen de la ejecución sin enviarlo.
-# Requiere el secreto DISCORD_WEBHOOK_ANUNCIOS (URL del webhook del canal).
+#
+# Secretos (URL del webhook de cada canal):
+# - DISCORD_WEBHOOK_ANUNCIOS_<ALUMNO>, por ejemplo DISCORD_WEBHOOK_ANUNCIOS_ADRIAN.
+# - DISCORD_WEBHOOK_ANUNCIOS: canal general, opción GENERAL.
+# Alumno nuevo: crea su canal privado y su webhook, guarda el secreto y añade su nombre
+# (en mayúsculas, igual que en el secreto) a las opciones de «alumno».
 name: Anuncio de semana en Discord
 
 on:
   workflow_dispatch:
     inputs:
+      alumno:
+        description: 'Canal de destino: el del alumno, o GENERAL'
+        type: choice
+        required: true
+        options: ['ADRIAN', 'DRISSBEGO', 'GENERAL']
       semana:
         description: 'Semana que se anuncia'
         type: choice
@@ -21,7 +34,7 @@ on:
         required: false
         default: ''
       avisar_a_todos:
-        description: 'Mencionar a @everyone'
+        description: 'Mencionar a @everyone (en un canal privado, solo a quien tiene acceso)'
         type: boolean
         default: false
       prueba:
@@ -42,13 +55,20 @@ jobs:
       - name: Send announcement
         shell: pwsh
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_ANUNCIOS }}
+          # Webhook del canal elegido. Si falta el secreto queda vacío y el script falla:
+          # nunca se publica en otro canal.
+          DISCORD_WEBHOOK_URL: ${{ inputs.alumno == 'GENERAL' && secrets.DISCORD_WEBHOOK_ANUNCIOS || secrets[format('DISCORD_WEBHOOK_ANUNCIOS_{0}', inputs.alumno)] }}
+          DISCORD_SECRET_NAME: ${{ inputs.alumno == 'GENERAL' && 'DISCORD_WEBHOOK_ANUNCIOS' || format('DISCORD_WEBHOOK_ANUNCIOS_{0}', inputs.alumno) }}
           # Las entradas pasan por variables de entorno, nunca interpoladas en el script.
+          ALUMNO: ${{ inputs.alumno }}
           SEMANA: ${{ inputs.semana }}
           NOTA: ${{ inputs.nota }}
           AVISAR: ${{ inputs.avisar_a_todos }}
           PRUEBA: ${{ inputs.prueba }}
         run: |
+          if ($env:GITHUB_STEP_SUMMARY) {
+            "Canal: **$env:ALUMNO** (secreto ``$env:DISCORD_SECRET_NAME``)" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          }
           ./.github/scripts/Send-WeekAnnouncement.ps1 `
             -Week ([int]$env:SEMANA) `
             -Note $env:NOTA `
