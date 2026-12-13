@@ -1,16 +1,23 @@
 ---
-name: Semana4 - Async basics
-about: Implementar WebSimulator y tests async
-title: '[Semana4] Async - WebSimulator'
-labels: ['Semana4','async']
+name: Semana 4 - Async basics
+about: WebSimulator y tests async
+title: 'Semana 4 – Async: WebSimulator'
+labels: ['Semana4', 'async']
 ---
 
-## Objetivo
-Implementar `WebSimulator` con métodos async y tests.
+**Objetivo**: Implementar `WebSimulator` con métodos async y tests. Enunciado: `curso/Semana4/Ejercicio1/README.md`.
 
-## Checklist
-- [ ] Rama: `<git-user>/semana4-ej1`
-- [ ] dotnet build OK
-- [ ] dotnet test OK (pegar salida)
-- [ ] Tests async con async Task
-- [ ] No usar .Result/.Wait()
+**Tareas**:
+
+- [ ] `DescargarPaginaAsync`
+- [ ] `ContarPalabrasAsync`
+- [ ] `ContarPalabrasMultiplesAsync` con `Task.WhenAll`
+- [ ] Tests `async Task`
+
+**Entregables**:
+
+- [ ] `src/` y `tests/` en `curso/Semana4/Ejercicio1/`
+- [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
+- [ ] Nada de `.Result` ni `.Wait()`
+
+**Rama y PR**: `<alumno>/semana4-ej1` → `<alumno>/integration`.

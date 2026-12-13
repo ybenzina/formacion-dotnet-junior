@@ -2,16 +2,20 @@
 name: Test básico con xUnit
 about: Pruebas unitarias para ServicioSaludo
 title: 'Semana 2 – Test unitario básico'
-labels: ['Semana2','xUnit']
+labels: ['Semana2', 'xUnit']
 ---
 
-**Objetivo**: Introducir pruebas unitarias con xUnit.
+**Objetivo**: Escribir la primera prueba unitaria con xUnit. Enunciado: `curso/Semana2/Ejercicio3/README.md`.
 
 **Tareas**:
-- [ ] Crear proyecto `MyApp.Core.Tests`
-- [ ] Agregar referencia al proyecto Core
-- [ ] Escribir `SaludoTests.cs`
-- [ ] Ejecutar y verificar `dotnet test`
-- [ ] Abrir PR “Semana 2 – Test unitario básico”
 
-**Entregables**: Enlace al PR.
+- [ ] Crear `MyApp.Core.Tests` y añadirlo a la solución
+- [ ] Referenciar `MyApp.Core`
+- [ ] Escribir `SaludoTests.cs`
+
+**Entregables**:
+
+- [ ] Tests en `curso/Semana2/MyApp/tests/MyApp.Core.Tests/`
+- [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
+
+**Rama y PR**: `<alumno>/semana2-ej3` → `<alumno>/integration`.

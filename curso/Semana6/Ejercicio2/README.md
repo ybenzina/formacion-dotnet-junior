@@ -1,17 +1,30 @@
-# Semana6 — Ejercicio 2: LINQ y delegados (vitaminado)
+# Semana 6 · Ejercicio 2: LINQ y delegados (obligatorio)
+
+**Rama:** `<alumno>/semana6-ej2` → PR hacia `<alumno>/integration`
 
 ## Objetivo
-Dominar consultas LINQ básicas y el uso de delegados (`Func`, `Action`) para crear APIs flexibles.
 
-## Pasos
-1. Crear `Alumno` y lista de ejemplo.  
-2. Implementar consultas: `Where`, `Select`, `OrderBy`, `GroupBy`, `Join`, `Average`, `Sum`.  
-3. Implementar `Filtrar<T>(IEnumerable<T>, Func<T,bool>)` y comparar con `Where`.  
-4. Tests: casos vacíos, todos aprobados, empates y comparación `Filtrar` vs `Where`.
+Dominar las consultas LINQ básicas y usar delegados (`Func`, `Action`) para crear API flexibles.
 
-## Extras (opcionales)
-- PLINQ (`AsParallel()`) y `WithDegreeOfParallelism`.  
-- Breve demo de `Expression<Func<T,bool>>` si hay tiempo.
+## Tareas
 
-## Entregable
-Código, tests y README con ejemplos y notas sobre deferred execution.
+1. Crea la clase `Alumno` y una lista de ejemplo con datos ficticios.
+2. Consultas con `Where`, `Select`, `OrderBy`, `GroupBy`, `Join`, `Average` y `Sum`, materializadas con `ToList()` cuando haga falta.
+3. Implementa `Filtrar<T>(IEnumerable<T>, Func<T, bool>)` y compáralo con `Where`.
+4. Tests: lista vacía, todos aprobados, empates y comparación de `Filtrar` con `Where`.
+
+## Extras opcionales
+
+- PLINQ (`AsParallel()`) y `WithDegreeOfParallelism`.
+- Una demo breve de `Expression<Func<T, bool>>`.
+
+## Entregables
+
+- Código en `curso/Semana6/Ejercicio2/src/` y tests en `curso/Semana6/Ejercicio2/tests/`, en `net10.0`.
+- `curso/Semana6/Ejercicio2/ENTREGA.md` con ejemplos y notas sobre la ejecución diferida.
+- `dotnet test` pasa y su resumen está en «Cómo se ha comprobado».
+
+## Recursos
+
+- [`docs/LINQ-QuickRef.md`](../../../docs/LINQ-QuickRef.md)
+- [`docs/Delegados-Lambdas-Expressions.md`](../../../docs/Delegados-Lambdas-Expressions.md)

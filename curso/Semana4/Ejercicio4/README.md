@@ -1,29 +1,36 @@
-# Semana4 – Ejercicio 4: Descargador paralelo tolerante a fallos (OPCIONAL/AVANZADO)
-**Branch sugerida:** `<git-user>/semana4-ej4`
+# Semana 4 · Ejercicio 4: descargador paralelo tolerante a fallos (opcional, avanzado)
+
+**Rama:** `<alumno>/semana4-ej4` → PR hacia `<alumno>/integration`
 
 ## Objetivo
-Implementar un gestor de descargas que muestre las ventajas de la asincronía y tolerancia a fallos:
-- Descargar varios ficheros en paralelo (simulados o reales).
-- Soportar descarga por "chunks" (partes) y reintentar solo las partes fallidas.
-- Limitar concurrencia (p.e. N descargas simultáneas o M chunks simultáneos por fichero).
-- Reportar progreso por fichero y global.
 
-## Tareas propuestas (sugerencia concreta)
+Implementar un gestor de descargas que aproveche la asincronía y tolere fallos:
+
+- descarga varios ficheros en paralelo (simulados o reales);
+- descarga cada fichero por partes (*chunks*) y reintenta solo las partes que fallan;
+- limita la concurrencia (N descargas o M partes simultáneas por fichero);
+- informa del progreso por fichero y global.
+
+## Tareas propuestas
+
 1. `DownloadManager`:
-   - Entrada: lista de URLs (o simuladores).
-   - Lanza hasta `MaxConcurrentDownloads` descargas simultáneas (usar `SemaphoreSlim`).
-   - Para cada archivo, usa `ChunkedDownloader` para obtener partes en paralelo.
-2. `ChunkedDownloader` (por ejemplo):
-   - Divide el archivo en N partes (simulado por rango de bytes).
-   - Descarga cada parte en paralelo con límite `MaxConcurrentPartsPerFile`.
-   - Si una parte falla, reintentar hasta `MaxRetriesPerPart`. Solo reintentar la parte fallida.
+   - recibe una lista de URL (o de simuladores);
+   - lanza como máximo `MaxConcurrentDownloads` descargas a la vez (con `SemaphoreSlim`);
+   - usa `ChunkedDownloader` para descargar las partes de cada fichero.
+2. `ChunkedDownloader`:
+   - divide el fichero en N partes (simuladas por rangos de bytes);
+   - descarga las partes en paralelo con el límite `MaxConcurrentPartsPerFile`;
+   - si una parte falla, la reintenta hasta `MaxRetriesPerPart` veces. Solo esa parte.
 3. Progreso y reintentos:
-   - Exponer `IProgress<T>` o eventos `ProgressChanged` para informar estado.
-   - Registrar reintentos realizados y fallidos en logs.
+   - informa del estado con `IProgress<T>` o con un evento `ProgressChanged`;
+   - registra los reintentos hechos y los fallidos.
 4. Tests:
-   - Simular fallos en partes (p. ej. forzar excepción en una parte) y comprobar que se reintenta solo esa parte y que el gestor completa la descarga si los reintentos tienen éxito.
-   - Test de límite de concurrencia (asegurar que no se excede MaxConcurrentDownloads).
+   - simula fallos en algunas partes y comprueba que solo se reintentan esas y que la descarga termina si los reintentos tienen éxito;
+   - comprueba que nunca se supera `MaxConcurrentDownloads`.
 
-## Entregable
-- Código en `curso/Semana4/Ejercicio4/src` y tests opcionales en `curso/Semana4/Ejercicio4/tests/`.
-- PR: `<git-user>/semana4-ej4` -> `<git-user>/integration`
+Puedes usar como punto de partida el esqueleto de [`curso/Semana6/examples/DownloadManagerSkeleton`](../../Semana6/examples/DownloadManagerSkeleton/README.md). En la semana 6 retomarás este gestor como pipeline.
+
+## Entregables
+
+- Código en `curso/Semana4/Ejercicio4/src/`, en `net10.0`. Los tests son opcionales y van en `curso/Semana4/Ejercicio4/tests/`.
+- En el PR, cómo simular fallos y reintentos.

@@ -1,14 +1,22 @@
 ---
 name: Gestor de Tareas
-about: Implementar Tarea y GestorTareas con tests
+about: Tarea y GestorTareas con tests
 title: 'Semana 3 – Gestor de Tareas'
-labels: ['Semana3','ToDo']
+labels: ['Semana3', 'ToDo']
 ---
 
-**Objetivo**: Implementar gestor de tareas y tests.
+**Objetivo**: Gestor de tareas con `List<T>` y LINQ, y sus tests. Enunciado: `curso/Semana3/Ejercicio2/README.md`.
 
-Checklist:
-- [ ] Código en `src/` o `curso/Semana3/Ejercicio2`
-- [ ] Tests en `tests/`
-- [ ] `dotnet test` pasa
-- [ ] Revisar PROBLEMS en Visual Studio (no errors)
+**Tareas**:
+
+- [ ] Clase `Tarea`
+- [ ] Clase `GestorTareas`
+- [ ] Tests de añadir, completar y eliminar
+
+**Entregables**:
+
+- [ ] `src/GestorTareas/` y `tests/GestorTareas.Tests/` en `curso/Semana3/Ejercicio2/`
+- [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
+- [ ] Avisos del editor revisados
+
+**Rama y PR**: `<alumno>/semana3-ej2` → `<alumno>/integration`.

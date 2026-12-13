@@ -1,14 +1,22 @@
 ---
 name: Calculadora POO con Tests
-about: Implementación de calculadora con tests intermedios
+about: Calculadora orientada a objetos con tests intermedios
 title: 'Semana 3 – Calculadora POO'
-labels: ['Semana3','Calculadora']
+labels: ['Semana3', 'Calculadora']
 ---
 
-**Objetivo**: Implementar la calculadora orientada a objetos y tests con Theory/InlineData.
+**Objetivo**: Calculadora orientada a objetos y tests con `Theory`/`InlineData`. Enunciado: `curso/Semana3/Ejercicio1/README.md`.
 
-Checklist:
-- [ ] Código en `src/` o `curso/Semana3/Ejercicio1`
-- [ ] Tests en `tests/`
-- [ ] `dotnet test` pasa
-- [ ] Revisar PROBLEMS en Visual Studio (no errors)
+**Tareas**:
+
+- [ ] Operaciones básicas; `Dividir` lanza excepción con divisor 0
+- [ ] Al menos dos operaciones más
+- [ ] Tests `Fact` y `Theory`
+
+**Entregables**:
+
+- [ ] `src/CalculadoraLib/` y `tests/CalculadoraLib.Tests/` en `curso/Semana3/Ejercicio1/`
+- [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
+- [ ] Avisos del editor revisados
+
+**Rama y PR**: `<alumno>/semana3-ej1` → `<alumno>/integration`.

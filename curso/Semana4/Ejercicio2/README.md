@@ -1,28 +1,31 @@
-# Semana4 – Ejercicio 2: Concurrencia y sincronización (OBLIGATORIO)
+# Semana 4 · Ejercicio 2: concurrencia y sincronización (obligatorio)
 
-**Branch sugerida:** `<git-user>`/semana4-ej2
+**Rama:** `<alumno>/semana4-ej2` → PR hacia `<alumno>/integration`
 
 ## Objetivo
 
-Entender race conditions y aplicar sincronización con `lock`, `SemaphoreSlim` e `Interlocked`.
+Entender las *race conditions* y aplicar la sincronización con `lock`, `SemaphoreSlim` e `Interlocked`.
 
 ## Tareas
 
-1. Implementar `ContadorConcurrente` con:
-   - Versión sin sincronización (para demostrar race condition).
-   - Versión con `lock`.
-   - Versión con `Interlocked.Increment`.
-2. Implementar `AccesoLimitado` que use `SemaphoreSlim` para limitar N operaciones concurrentes.
-3. Escribir tests que:
-   - Llamen a 1000 tareas en paralelo incrementando el contador y verifiquen el resultado.
-   - Muestren diferencia entre versión no sincronizada y sincronizada.
-   - Verifiquen el comportamiento de `SemaphoreSlim` (máximo N concurrentes).
+1. `ContadorConcurrente` con tres versiones:
+   - sin sincronización, para ver la *race condition*;
+   - con `lock`;
+   - con `Interlocked.Increment`.
+2. `AccesoLimitado`, que usa `SemaphoreSlim` para permitir como máximo N operaciones a la vez.
+3. Tests que:
+   - lancen 1000 tareas en paralelo que incrementan el contador y comprueben el resultado de las versiones sincronizadas;
+   - muestren la diferencia entre la versión sin sincronizar y las sincronizadas;
+   - comprueben que `AccesoLimitado` nunca supera N operaciones simultáneas.
 
-## Comprobaciones antes de PR
+La CI ejecuta los tests en cada push. Un test que *espera* que la versión sin sincronizar dé un resultado erróneo puede pasar o fallar según la ejecución. Piensa cómo mostrar esa diferencia sin que el test sea inestable, y explica tu solución en el PR.
 
-- `dotnet test` pasa y muestra casos de race condition/diferencia entre versiones.
+## Entregables
 
-## Entregable
+- Código en `curso/Semana4/Ejercicio2/src/` y tests en `curso/Semana4/Ejercicio2/tests/`, en `net10.0`.
+- `dotnet test` pasa y su resumen está en «Cómo se ha comprobado».
 
-- Código bajo `/src` y tests en `/tests`.
-- PR: `<git-user>/semana4-ej2` -> `<git-user>/integration`
+## Recursos
+
+- [`docs/Asincronía y Concurrencia.md`](<../../../docs/Asincronía y Concurrencia.md>)
+- [`docs/Testing-Async-Concurrency.md`](../../../docs/Testing-Async-Concurrency.md)

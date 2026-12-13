@@ -54,10 +54,8 @@ Puedes usar IA, y se espera que lo cuentes en «Uso de IA» del PR. **Nadie te d
 | Semana | Tema |
 | --- | --- |
 | [1](Semana1/README.md) | C# frente a otros lenguajes, entorno y Git |
-| 2 | Git avanzado, solución multiproyecto y primeros tests |
-| 3 | POO en C# y tests intermedios con xUnit |
+| [2](Semana2/README.md) | Git avanzado, solución multiproyecto y primeros tests |
+| [3](Semana3/README.md) | POO en C# y tests intermedios con xUnit |
 | [4](Semana4/README.md) | Asincronía y multihilo |
 | [5](Semana5/README.md) | Tasks, threads y sincronización |
 | [6](Semana6/README.md) | Colecciones concurrentes, LINQ y pipelines |
-
-Las semanas 2 y 3 aún no tienen `README.md` propio: sus ejercicios están en `curso/Semana2/` y `curso/Semana3/`. Sus enunciados se irán alineando con este flujo; mientras tanto, lo que diga esta página sobre ramas y PR prevalece.
