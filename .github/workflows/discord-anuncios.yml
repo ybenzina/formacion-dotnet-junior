@@ -9,8 +9,8 @@
 # Activa «prueba» para ver el mensaje en el resumen de la ejecución sin enviarlo.
 #
 # Secretos (URL del webhook de cada canal):
-# - DISCORD_WEBHOOK_ANUNCIOS_<ALUMNO>, por ejemplo DISCORD_WEBHOOK_ANUNCIOS_ADRIAN.
-# - DISCORD_WEBHOOK_ANUNCIOS: canal general, opción GENERAL.
+# - DISCORD_WEBHOOK_ANUNCIOS_<CANAL>: DISCORD_WEBHOOK_ANUNCIOS_ADRIAN, ..._DRISSBEGO y
+#   ..._GENERAL (canal general, opción GENERAL).
 # Alumno nuevo: crea su canal privado y su webhook, guarda el secreto y añade su nombre
 # (en mayúsculas, igual que en el secreto) a las opciones de «alumno».
 name: Anuncio de semana en Discord
@@ -57,8 +57,8 @@ jobs:
         env:
           # Webhook del canal elegido. Si falta el secreto queda vacío y el script falla:
           # nunca se publica en otro canal.
-          DISCORD_WEBHOOK_URL: ${{ inputs.alumno == 'GENERAL' && secrets.DISCORD_WEBHOOK_ANUNCIOS || secrets[format('DISCORD_WEBHOOK_ANUNCIOS_{0}', inputs.alumno)] }}
-          DISCORD_SECRET_NAME: ${{ inputs.alumno == 'GENERAL' && 'DISCORD_WEBHOOK_ANUNCIOS' || format('DISCORD_WEBHOOK_ANUNCIOS_{0}', inputs.alumno) }}
+          DISCORD_WEBHOOK_URL: ${{ secrets[format('DISCORD_WEBHOOK_ANUNCIOS_{0}', inputs.alumno)] }}
+          DISCORD_SECRET_NAME: ${{ format('DISCORD_WEBHOOK_ANUNCIOS_{0}', inputs.alumno) }}
           # Las entradas pasan por variables de entorno, nunca interpoladas en el script.
           ALUMNO: ${{ inputs.alumno }}
           SEMANA: ${{ inputs.semana }}

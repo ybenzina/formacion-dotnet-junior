@@ -134,7 +134,7 @@ if ($DryRun) {
 
 if (-not $env:DISCORD_WEBHOOK_URL) {
     $secretName = $env:DISCORD_SECRET_NAME
-    if (-not $secretName) { $secretName = "DISCORD_WEBHOOK_ANUNCIOS" }
+    if (-not $secretName) { $secretName = "DISCORD_WEBHOOK_ANUNCIOS_<CANAL>" }
     Write-Output "::error::Falta DISCORD_WEBHOOK_URL: el secreto $secretName no existe o no tiene valor"
     exit 1
 }
