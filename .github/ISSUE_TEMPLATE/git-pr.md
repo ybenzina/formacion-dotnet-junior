@@ -2,7 +2,7 @@
 name: Git básico y PR
 about: Rama por ejercicio, commits lógicos y Pull Request hacia tu rama de integración
 title: 'Semana 1 – Git y PR'
-labels: ['Semana1', 'Git']
+labels: ['Semana1']
 ---
 
 **Objetivo**: Entregar los ejercicios 1 y 2 con el flujo de Git del curso. Enunciado: `curso/Semana1/Ejercicio3/README.md`.

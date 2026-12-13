@@ -22,16 +22,24 @@ Lee esta página antes de empezar: explica cómo se trabaja y se entrega en toda
 
 `<alumno>/integration` es **tu rama de desarrollo**: ahí se van integrando tus ejercicios revisados. Cada alumno tiene la suya, así nadie pisa el trabajo de otro.
 
-1. Para cada ejercicio, crea una rama desde tu integración actualizada: `<alumno>/semanaN-ejM` (por ejemplo, `adrian/semana1-ej2`).
-2. Trabaja con commits pequeños y con sentido (uno por tarea, mejor que uno al final).
-3. Sube la rama y abre un **Pull Request hacia `<alumno>/integration`**. Nunca hacia `main` ni hacia la rama de otro alumno.
-4. Rellena la plantilla del PR: **Qué cambia**, **Por qué**, **Cómo se ha comprobado** y **Uso de IA**.
-5. Antes de pedir revisión, comprueba que compila y que los tests pasan en local, y pasa `/check-pr` (ver más abajo).
-6. Yamel revisa el PR en GitHub. Cuando esté aprobado, lo fusionas.
+1. Abre un **issue** para el ejercicio desde su plantilla y asígnatelo (ver [Issues](#issues)).
+2. Crea una rama desde tu integración actualizada: `<alumno>/semanaN-ejM` (por ejemplo, `adrian/semana1-ej2`).
+3. Trabaja con commits pequeños y con sentido (uno por tarea, mejor que uno al final).
+4. Sube la rama y abre un **Pull Request hacia `<alumno>/integration`**. Nunca hacia `main` ni hacia la rama de otro alumno.
+5. Rellena la plantilla del PR: **Qué cambia**, **Por qué** (con `Closes #N` para enlazar el issue), **Cómo se ha comprobado** y **Uso de IA**.
+6. Antes de pedir revisión, comprueba que compila y que los tests pasan en local, y pasa `/check-pr` (ver más abajo).
+7. Yamel revisa el PR en GitHub. Cuando esté aprobado, lo fusionas y cierras el issue.
 
 Si un enunciado antiguo dice «PR hacia `main`», «`git init`» o «crea tu repositorio», aplica este flujo: el repo y tu rama ya existen.
 
-`main` solo tiene enunciados y material. Cuando cambie, Yamel lleva esos cambios a tu rama de integración.
+`main` solo tiene enunciados y material. Cuando cambie, Yamel lleva esos cambios a tu rama de integración. Tráelos tú a las ramas de los ejercicios que tengas abiertos: `git switch <alumno>/integration`, `git pull`, y en cada rama de ejercicio, `git merge <alumno>/integration` y `git push`.
+
+### Issues
+
+- Cada alumno crea **sus propios issues**: *New issue* → elige la plantilla del ejercicio → asígnatelo. Las plantillas ya ponen la etiqueta de la semana (`Semana1`…`Semana6`, y `opcional` en los ejercicios opcionales).
+- Al abrirlo, apunta en el issue cuántas horas crees que te llevará el ejercicio y, al cerrarlo, las reales. No cuenta para la revisión: sirve para aprender a estimar y para ajustar la duración del curso, igual que se hace en el reto.
+- Los issues cerrados que ya existen son de cuando otros alumnos hicieron el curso: no los reutilices.
+- `Closes #N` en el PR **enlaza** el issue, pero GitHub solo lo cierra solo cuando el PR se fusiona en `main`. Como tus PR van a tu rama de integración, ciérralo tú al fusionar.
 
 ## La CI
 
