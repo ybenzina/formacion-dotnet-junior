@@ -18,7 +18,7 @@ Los tres son obligatorios.
 | [2. LINQ y delegados](Ejercicio2/README.md) | Consultas LINQ y un `Filtrar<T>` propio con `Func` | `ENTREGA.md` con ejemplos y notas sobre la ejecución diferida |
 | [3. Download Manager](Ejercicio3/README.md) | Gestor de descargas por partes como pipeline | `ENTREGA.md` con un diagrama breve y cómo ejecutarlo |
 
-En todos: código en `curso/Semana6/EjercicioM/src/` y tests en `curso/Semana6/EjercicioM/tests/`, proyectos `net10.0`. Las explicaciones van en `curso/Semana6/EjercicioM/ENTREGA.md`, no en el `README.md` del enunciado.
+En todos: código en `curso/Semana6/EjercicioM/src/` y tests en `curso/Semana6/EjercicioM/tests/`, proyectos `net10.0`. Nunca copies código de otro ejercicio: amplíalo en su sitio (ver el ejercicio 3). Las explicaciones van en `curso/Semana6/EjercicioM/ENTREGA.md`, no en el `README.md` del enunciado.
 
 Comprobaciones antes de abrir cada PR:
 

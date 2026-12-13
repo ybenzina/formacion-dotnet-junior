@@ -16,7 +16,7 @@ labels: ['Semana6', 'exercise']
 
 **Entregables**:
 
-- [ ] `src/` y `tests/` en `curso/Semana6/Ejercicio3/`
+- [ ] `curso/Semana6/Ejercicio3/`, o cambios en `curso/Semana4/Ejercicio4/` si partes de la semana 4
 - [ ] `ENTREGA.md` con diagrama, parámetros y ejecución
 - [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
 
