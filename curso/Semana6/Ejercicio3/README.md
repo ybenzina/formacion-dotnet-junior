@@ -6,7 +6,7 @@
 
 Integrar asincronía, paralelismo y colecciones concurrentes en un gestor de descargas por partes.
 
-Si hiciste el [ejercicio 4 de la semana 4](../../Semana4/Ejercicio4/README.md), refactorízalo en su propio proyecto, `curso/Semana4/Ejercicio4/`. No lo copies: el código duplicado empeora el análisis de SonarQube, y la versión ya revisada queda en el historial de Git. Si no lo hiciste, impleméntalo en `curso/Semana6/Ejercicio3/` desde cero o partiendo del esqueleto [`DownloadManagerSkeleton`](../examples/DownloadManagerSkeleton/README.md).
+Si hiciste el [ejercicio 4 de la semana 4](../../Semana4/Ejercicio4/README.md), cópialo a `curso/Semana6/Ejercicio3/` y refactorízalo. Si no, impleméntalo desde cero o parte del esqueleto [`DownloadManagerSkeleton`](../examples/DownloadManagerSkeleton/README.md).
 
 ## Diseño
 
@@ -25,7 +25,7 @@ Si hiciste el [ejercicio 4 de la semana 4](../../Semana4/Ejercicio4/README.md), 
 
 ## Entregables
 
-- Código y tests en `curso/Semana6/Ejercicio3/` (`src/` y `tests/`, `net10.0`), o los cambios en `curso/Semana4/Ejercicio4/` si partes de tu ejercicio de la semana 4.
+- Código en `curso/Semana6/Ejercicio3/src/` y tests en `curso/Semana6/Ejercicio3/tests/`, en `net10.0`.
 - `curso/Semana6/Ejercicio3/ENTREGA.md` con un diagrama ASCII breve, los parámetros y ejemplos de ejecución en modo simulado.
 - `dotnet test` pasa y su resumen está en «Cómo se ha comprobado».
 

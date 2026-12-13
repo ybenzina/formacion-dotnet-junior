@@ -9,13 +9,13 @@ labels: ['Semana5', 'exercise']
 
 **Tareas**:
 
-- [ ] Ampliar el contador de la semana 4 en su proyecto, sin copiarlo
+- [ ] Copiar el contador de la semana 4
 - [ ] `IncrementarConMonitor` e `IncrementarConMutex`
 - [ ] Tests de las nuevas versiones
 
 **Entregables**:
 
-- [ ] Cambios en `curso/Semana4/Ejercicio2/`
+- [ ] `src/` y `tests/` en `curso/Semana5/Ejercicio3/`
 - [ ] `ENTREGA.md` con las diferencias
 - [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
 

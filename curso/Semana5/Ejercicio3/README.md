@@ -8,10 +8,10 @@ Añadir `Monitor` y `Mutex` a las versiones del contador y entender en qué se d
 
 ## Tareas
 
-1. Amplía el contador del [ejercicio 2 de la semana 4](../../Semana4/Ejercicio2/README.md) en su propio proyecto, `curso/Semana4/Ejercicio2/`. No lo copies: el código duplicado empeora el análisis de SonarQube, y la versión ya revisada queda en el historial de Git. Añade:
+1. Parte del contador del [ejercicio 2 de la semana 4](../../Semana4/Ejercicio2/README.md). Cópialo a `curso/Semana5/Ejercicio3/` para que el ejercicio de la semana 4 quede tal como se revisó, y añade:
    - `IncrementarConMonitor()`: `Monitor.Enter`/`Monitor.Exit` con `try/finally`.
    - `IncrementarConMutex()`: `Mutex.WaitOne()`/`ReleaseMutex()`.
-2. Tests: amplía los de la semana 4 con los de `Monitor` y `Mutex`.
+2. Tests: reutiliza los de la semana 4 y añade los de `Monitor` y `Mutex`.
 3. Explica en `ENTREGA.md` las diferencias entre `lock` (azúcar sintáctico sobre `Monitor`), `Monitor` y `Mutex`.
 
 ## Fragmentos
@@ -30,6 +30,6 @@ finally { _mutex.ReleaseMutex(); }
 
 ## Entregables
 
-- Los cambios en el código y los tests de `curso/Semana4/Ejercicio2/`.
+- Código en `curso/Semana5/Ejercicio3/src/` y tests en `curso/Semana5/Ejercicio3/tests/`, en `net10.0`.
 - `curso/Semana5/Ejercicio3/ENTREGA.md` con tus conclusiones.
 - `dotnet test` pasa y su resumen está en «Cómo se ha comprobado».

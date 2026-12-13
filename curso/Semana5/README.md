@@ -21,7 +21,7 @@ Los cuatro son obligatorios.
 | [3. Sincronización](Ejercicio3/README.md) | Añadir `Monitor` y `Mutex` al contador de la semana 4 | `ENTREGA.md` con las diferencias entre primitivas |
 | [4. Colecciones básicas](Ejercicio4/README.md) | `List`, `Dictionary`, `Stack` y `Queue` con casos límite | `ENTREGA.md` con ejemplos y recomendaciones |
 
-En todos: código en `curso/Semana5/EjercicioM/src/` y tests en `curso/Semana5/EjercicioM/tests/`, proyectos `net10.0`. La excepción es el ejercicio 3, que amplía el proyecto de la semana 4 en lugar de copiarlo. Las explicaciones van en `curso/Semana5/EjercicioM/ENTREGA.md`, no en el `README.md` del enunciado.
+En todos: código en `curso/Semana5/EjercicioM/src/` y tests en `curso/Semana5/EjercicioM/tests/`, proyectos `net10.0`. Las explicaciones van en `curso/Semana5/EjercicioM/ENTREGA.md`, no en el `README.md` del enunciado.
 
 Comprobaciones antes de abrir cada PR:
 
