@@ -17,4 +17,6 @@ labels: ['Semana2']
 - [ ] Solución en `curso/Semana2/MyApp/` (`src/` y `tests/`), proyectos `net10.0`
 - [ ] `dotnet build` y `dotnet run` funcionan
 
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
 **Rama y PR**: `<alumno>/semana2-ej2` → `<alumno>/integration`.

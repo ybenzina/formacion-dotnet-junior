@@ -18,4 +18,6 @@ labels: ['Semana2']
 - [ ] Tests en `curso/Semana2/MyApp/tests/MyApp.Core.Tests/`
 - [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
 
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
 **Rama y PR**: `<alumno>/semana2-ej3` → `<alumno>/integration`.

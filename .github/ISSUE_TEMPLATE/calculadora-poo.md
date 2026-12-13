@@ -19,4 +19,6 @@ labels: ['Semana3']
 - [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
 - [ ] Avisos del editor revisados
 
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
 **Rama y PR**: `<alumno>/semana3-ej1` → `<alumno>/integration`.

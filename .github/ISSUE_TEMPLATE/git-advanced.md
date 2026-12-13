@@ -18,4 +18,6 @@ labels: ['Semana2']
 - [ ] `curso/Semana2/Ejercicio1/ENTREGA.md`
 - [ ] `git log --oneline` de antes y después en el PR
 
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
 **Rama y PR**: `<alumno>/semana2-ej1` → `<alumno>/integration`.

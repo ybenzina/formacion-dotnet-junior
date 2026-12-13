@@ -18,4 +18,6 @@ labels: ['Semana1']
 - [ ] Proyecto de consola con el código `.cs` traducido
 - [ ] `ENTREGA.md` con tu entorno y los fragmentos traducidos (y su código original)
 
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
 **Rama y PR**: `<alumno>/semana1-ej1` → `<alumno>/integration`.

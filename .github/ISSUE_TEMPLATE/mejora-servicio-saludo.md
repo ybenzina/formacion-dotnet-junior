@@ -19,4 +19,6 @@ labels: ['Semana2', 'mejora']
 - [ ] Cambios en `curso/Semana2/MyApp/`
 - [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
 
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
 **Rama y PR**: `<alumno>/semana2-mejora` → `<alumno>/integration`.

@@ -37,6 +37,7 @@ Si un enunciado antiguo dice «PR hacia `main`», «`git init`» o «crea tu rep
 ### Issues
 
 - Cada alumno crea **sus propios issues**: *New issue* → elige la plantilla del ejercicio → asígnatelo. Las plantillas ya ponen la etiqueta de la semana (`Semana1`…`Semana6`, y `opcional` en los ejercicios opcionales).
+- Al abrirlo, apunta en el issue cuántas horas crees que te llevará el ejercicio y, al cerrarlo, las reales. No cuenta para la revisión: sirve para aprender a estimar y para ajustar la duración del curso, igual que se hace en el reto.
 - Los issues cerrados que ya existen son de cuando otros alumnos hicieron el curso: no los reutilices.
 - `Closes #N` en el PR **enlaza** el issue, pero GitHub solo lo cierra solo cuando el PR se fusiona en `main`. Como tus PR van a tu rama de integración, ciérralo tú al fusionar.
 

@@ -20,4 +20,6 @@ labels: ['Semana4']
 - [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
 - [ ] Nada de `.Result` ni `.Wait()`
 
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
 **Rama y PR**: `<alumno>/semana4-ej1` → `<alumno>/integration`.

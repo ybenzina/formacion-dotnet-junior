@@ -15,4 +15,6 @@ labels: ['Semana1']
 
 **Entregables**: Proyecto de consola `Semana1.Ejercicios` en `curso/Semana1/Ejercicio2/`.
 
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
 **Rama y PR**: `<alumno>/semana1-ej2` → `<alumno>/integration`.

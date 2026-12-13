@@ -18,4 +18,6 @@ labels: ['Semana3', 'opcional']
 - [ ] `src/` y `tests/Juego.Tests/` en `curso/Semana3/Ejercicio4/`
 - [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
 
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
 **Rama y PR**: `<alumno>/semana3-ej4` → `<alumno>/integration`.

@@ -19,4 +19,6 @@ labels: ['Semana6']
 - [ ] `ENTREGA.md` con ejemplos y ejecución diferida
 - [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
 
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
 **Rama y PR**: `<alumno>/semana6-ej2` → `<alumno>/integration`.
