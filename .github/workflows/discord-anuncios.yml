@@ -1,0 +1,58 @@
+# Publica en el canal de anuncios de Discord el resumen de una semana del curso.
+# El mensaje se genera desde curso/SemanaN/README.md: el repositorio sigue siendo la
+# única fuente de verdad y no hay que redactar ni mantener anuncios.
+#
+# Uso: pestaña Actions → «Anuncio de semana en Discord» → Run workflow.
+# Activa «prueba» para ver el mensaje en el resumen de la ejecución sin enviarlo.
+# Requiere el secreto DISCORD_WEBHOOK_ANUNCIOS (URL del webhook del canal).
+name: Anuncio de semana en Discord
+
+on:
+  workflow_dispatch:
+    inputs:
+      semana:
+        description: 'Semana que se anuncia'
+        type: choice
+        required: true
+        options: ['1', '2', '3', '4', '5', '6']
+      nota:
+        description: 'Texto opcional antes del resumen (por ejemplo, fechas o avisos)'
+        type: string
+        required: false
+        default: ''
+      avisar_a_todos:
+        description: 'Mencionar a @everyone'
+        type: boolean
+        default: false
+      prueba:
+        description: 'Prueba: genera el mensaje y lo muestra en el resumen, sin enviarlo'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    name: Publish announcement
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Send announcement
+        shell: pwsh
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_ANUNCIOS }}
+          # Las entradas pasan por variables de entorno, nunca interpoladas en el script.
+          SEMANA: ${{ inputs.semana }}
+          NOTA: ${{ inputs.nota }}
+          AVISAR: ${{ inputs.avisar_a_todos }}
+          PRUEBA: ${{ inputs.prueba }}
+        run: |
+          ./.github/scripts/Send-WeekAnnouncement.ps1 `
+            -Week ([int]$env:SEMANA) `
+            -Note $env:NOTA `
+            -MentionEveryone:($env:AVISAR -eq 'true') `
+            -DryRun:($env:PRUEBA -eq 'true') `
+            -RepoUrl "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY" `
+            -Ref $env:GITHUB_REF_NAME
