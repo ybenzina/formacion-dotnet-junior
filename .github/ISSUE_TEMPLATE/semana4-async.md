@@ -2,7 +2,7 @@
 name: Semana 4 - Async basics
 about: WebSimulator y tests async
 title: 'Semana 4 – Async: WebSimulator'
-labels: ['Semana4', 'async']
+labels: ['Semana4']
 ---
 
 **Objetivo**: Implementar `WebSimulator` con métodos async y tests. Enunciado: `curso/Semana4/Ejercicio1/README.md`.

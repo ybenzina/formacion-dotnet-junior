@@ -2,7 +2,7 @@
 name: Semana 6 Ej2
 about: LINQ y delegados
 title: 'Semana 6 – Ej. 2: LINQ y delegados'
-labels: ['Semana6', 'exercise']
+labels: ['Semana6']
 ---
 
 **Objetivo**: Consultas LINQ y un filtro propio con delegados. Enunciado: `curso/Semana6/Ejercicio2/README.md`.

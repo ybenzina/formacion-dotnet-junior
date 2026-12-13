@@ -2,7 +2,7 @@
 name: Mejora ServicioSaludo
 about: Validaciones y tests adicionales para ServicioSaludo (opcional)
 title: 'Mejora: ServicioSaludo - validaciones y tests'
-labels: ['mejora', 'Semana2']
+labels: ['Semana2', 'mejora']
 ---
 
 **Objetivo**: Ampliación opcional de la semana 2. Enunciado: `curso/Semana2/README.md`.

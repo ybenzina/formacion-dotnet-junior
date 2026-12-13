@@ -2,7 +2,7 @@
 name: Semana 5 Ej3
 about: Sincronización con lock, Monitor, Mutex e Interlocked
 title: 'Semana 5 – Ej. 3: sincronización'
-labels: ['Semana5', 'exercise']
+labels: ['Semana5']
 ---
 
 **Objetivo**: Añadir `Monitor` y `Mutex` al contador de la semana 4. Enunciado: `curso/Semana5/Ejercicio3/README.md`.

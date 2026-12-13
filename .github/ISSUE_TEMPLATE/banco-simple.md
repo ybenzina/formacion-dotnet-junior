@@ -2,7 +2,7 @@
 name: Banco simple
 about: Cuentas y operaciones con excepciones (opcional)
 title: 'Semana 3 – Banco simple'
-labels: ['Semana3', 'Banco']
+labels: ['Semana3', 'opcional']
 ---
 
 **Objetivo**: Cuentas bancarias con herencia y excepciones, y sus tests. Enunciado: `curso/Semana3/Ejercicio3/README.md`.

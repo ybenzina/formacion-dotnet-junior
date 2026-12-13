@@ -2,7 +2,7 @@
 -
 
 ## Por qué
-- Issue o tarea relacionada (`Closes #N` si la cierra):
+- Issue o tarea relacionada (`Closes #N`; si el PR no va a `main`, ciérralo a mano al fusionar):
 
 ## Cómo se ha comprobado
 - [ ] `dotnet build` y `dotnet test` en local (si hay código)

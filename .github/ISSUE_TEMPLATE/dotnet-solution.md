@@ -2,7 +2,7 @@
 name: Solución .NET multiproyecto
 about: Solución MyApp con Core y Console
 title: 'Semana 2 – Solución .NET'
-labels: ['Semana2', 'DotNet']
+labels: ['Semana2']
 ---
 
 **Objetivo**: Crear una solución .NET con una biblioteca y una consola. Enunciado: `curso/Semana2/Ejercicio2/README.md`.

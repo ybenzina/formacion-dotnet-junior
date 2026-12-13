@@ -2,7 +2,7 @@
 name: Semana 6 Ej1
 about: Colecciones concurrentes
 title: 'Semana 6 – Ej. 1: colecciones concurrentes'
-labels: ['Semana6', 'exercise']
+labels: ['Semana6']
 ---
 
 **Objetivo**: Productor/consumidor y conteos concurrentes. Enunciado: `curso/Semana6/Ejercicio1/README.md`.

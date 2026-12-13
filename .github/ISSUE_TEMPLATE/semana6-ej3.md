@@ -2,7 +2,7 @@
 name: Semana 6 Ej3
 about: Download Manager como pipeline
 title: 'Semana 6 – Ej. 3: Download Manager'
-labels: ['Semana6', 'exercise']
+labels: ['Semana6']
 ---
 
 **Objetivo**: Gestor de descargas por partes como pipeline. Enunciado: `curso/Semana6/Ejercicio3/README.md`.

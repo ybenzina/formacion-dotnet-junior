@@ -2,7 +2,7 @@
 name: Semana 5 Ej1
 about: Thread frente a Task
 title: 'Semana 5 – Ej. 1: Thread frente a Task'
-labels: ['Semana5', 'exercise']
+labels: ['Semana5']
 ---
 
 **Objetivo**: El mismo trabajo de CPU con cuatro enfoques. Enunciado: `curso/Semana5/Ejercicio1/README.md`.

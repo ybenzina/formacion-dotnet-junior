@@ -2,7 +2,7 @@
 name: Comparativa de lenguajes con C#
 about: Traducir a C# fragmentos de un lenguaje que ya conoces
 title: 'Semana 1 – Comparativa de lenguajes con C#'
-labels: ['Semana1', 'Comparativa']
+labels: ['Semana1']
 ---
 
 **Objetivo**: Traducir a C# tres fragmentos de Java u otro lenguaje que conozcas. Enunciado: `curso/Semana1/Ejercicio1/README.md`.

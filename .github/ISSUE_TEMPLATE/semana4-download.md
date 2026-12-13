@@ -2,7 +2,7 @@
 name: Semana 4 - Download Manager (opcional)
 about: Descargador paralelo tolerante a fallos
 title: 'Semana 4 – Download Manager (opcional)'
-labels: ['Semana4', 'optional', 'advanced']
+labels: ['Semana4', 'opcional']
 ---
 
 **Objetivo**: Gestor de descargas en paralelo por partes, con reintentos. Enunciado: `curso/Semana4/Ejercicio4/README.md`.

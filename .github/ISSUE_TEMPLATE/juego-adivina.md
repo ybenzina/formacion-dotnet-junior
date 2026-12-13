@@ -2,7 +2,7 @@
 name: Juego Adivina
 about: Juego orientado a objetos con la lógica probada (opcional)
 title: 'Semana 3 – Juego Adivina'
-labels: ['Semana3', 'Juego']
+labels: ['Semana3', 'opcional']
 ---
 
 **Objetivo**: Juego con la lógica separada de la consola y probada con tests. Enunciado: `curso/Semana3/Ejercicio4/README.md`.

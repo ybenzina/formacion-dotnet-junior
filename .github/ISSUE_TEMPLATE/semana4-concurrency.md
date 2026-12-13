@@ -2,7 +2,7 @@
 name: Semana 4 - Concurrency
 about: ContadorConcurrente, SemaphoreSlim y tests
 title: 'Semana 4 – Concurrencia: ContadorConcurrente'
-labels: ['Semana4', 'concurrency']
+labels: ['Semana4']
 ---
 
 **Objetivo**: Ver la *race condition* y sus soluciones. Enunciado: `curso/Semana4/Ejercicio2/README.md`.

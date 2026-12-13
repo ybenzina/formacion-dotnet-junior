@@ -2,7 +2,7 @@
 name: Calculadora POO con Tests
 about: Calculadora orientada a objetos con tests intermedios
 title: 'Semana 3 – Calculadora POO'
-labels: ['Semana3', 'Calculadora']
+labels: ['Semana3']
 ---
 
 **Objetivo**: Calculadora orientada a objetos y tests con `Theory`/`InlineData`. Enunciado: `curso/Semana3/Ejercicio1/README.md`.

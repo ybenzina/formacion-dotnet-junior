@@ -2,7 +2,7 @@
 name: Semana 4 - Cancellation & testing
 about: Tests de cancelación para métodos async
 title: 'Semana 4 – Cancelación y tests'
-labels: ['Semana4', 'async', 'testing']
+labels: ['Semana4']
 ---
 
 **Objetivo**: Métodos cancelables y tests que validen la cancelación. Enunciado: `curso/Semana4/Ejercicio3/README.md`.

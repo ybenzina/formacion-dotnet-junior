@@ -2,7 +2,7 @@
 name: Git avanzado
 about: Rebase interactivo y PR en Git
 title: 'Semana 2 – Git avanzado'
-labels: ['Semana2', 'Git']
+labels: ['Semana2']
 ---
 
 **Objetivo**: Reorganizar el historial de una rama con `git rebase -i`. Enunciado: `curso/Semana2/Ejercicio1/README.md`.

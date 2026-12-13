@@ -2,7 +2,7 @@
 name: Ejercicios de lógica
 about: Ejercicios FizzBuzz, Factorial, Primo
 title: 'Semana 1 – Ejercicios de Lógica'
-labels: ['Semana1', 'Ejercicios']
+labels: ['Semana1']
 ---
 
 **Objetivo**: Implementar FizzBuzz, Factorial y Primo en C#. Enunciado: `curso/Semana1/Ejercicio2/README.md`.

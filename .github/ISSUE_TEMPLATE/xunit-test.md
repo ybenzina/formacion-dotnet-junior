@@ -2,7 +2,7 @@
 name: Test básico con xUnit
 about: Pruebas unitarias para ServicioSaludo
 title: 'Semana 2 – Test unitario básico'
-labels: ['Semana2', 'xUnit']
+labels: ['Semana2']
 ---
 
 **Objetivo**: Escribir la primera prueba unitaria con xUnit. Enunciado: `curso/Semana2/Ejercicio3/README.md`.

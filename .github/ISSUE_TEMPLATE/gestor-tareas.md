@@ -2,7 +2,7 @@
 name: Gestor de Tareas
 about: Tarea y GestorTareas con tests
 title: 'Semana 3 – Gestor de Tareas'
-labels: ['Semana3', 'ToDo']
+labels: ['Semana3']
 ---
 
 **Objetivo**: Gestor de tareas con `List<T>` y LINQ, y sus tests. Enunciado: `curso/Semana3/Ejercicio2/README.md`.

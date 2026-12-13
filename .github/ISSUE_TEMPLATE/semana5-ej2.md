@@ -2,7 +2,7 @@
 name: Semana 5 Ej2
 about: Parallel.For, Parallel.ForEach y PLINQ
 title: 'Semana 5 – Ej. 2: paralelismo'
-labels: ['Semana5', 'exercise']
+labels: ['Semana5']
 ---
 
 **Objetivo**: Paralelizar trabajo de CPU sin contención. Enunciado: `curso/Semana5/Ejercicio2/README.md`.
