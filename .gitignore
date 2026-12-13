@@ -404,3 +404,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Solución temporal que genera la CI (.github/scripts/New-CourseSolution.ps1)
+CiBuild.slnx
