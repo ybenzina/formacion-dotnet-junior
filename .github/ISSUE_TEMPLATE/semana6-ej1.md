@@ -1,16 +1,23 @@
 ---
-name: Semana6 Ej1
+name: Semana 6 Ej1
 about: Colecciones concurrentes
-title: '[Semana] Semana6 Ej1 - Concurrent Collections'
-labels: ['Semana','exercise']
+title: 'Semana 6 – Ej. 1: colecciones concurrentes'
+labels: ['Semana6']
 ---
 
-## Objetivo
-Colecciones concurrentes
+**Objetivo**: Productor/consumidor y conteos concurrentes. Enunciado: `curso/Semana6/Ejercicio1/README.md`.
 
-## Checklist
-- [ ] Rama: `<git-user>/semana6-ej1`
-- [ ] dotnet build OK
-- [ ] dotnet test OK (pegar salida)
-- [ ] Tests relevantes incluidos
-- [ ] README con pasos y observaciones
+**Tareas**:
+
+- [ ] Productor/consumidor con `BlockingCollection`
+- [ ] Alternativa con `ConcurrentQueue` y `SemaphoreSlim`
+- [ ] `ConcurrentDictionary` con `AddOrUpdate`
+
+**Entregables**:
+
+- [ ] `src/` y `tests/` en `curso/Semana6/Ejercicio1/`
+- [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
+
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
+**Rama y PR**: `<alumno>/semana6-ej1` → `<alumno>/integration`.

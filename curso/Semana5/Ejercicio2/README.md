@@ -1,19 +1,24 @@
-# Semana5 — Ejercicio 2: Paralelismo con Parallel.For / Parallel.ForEach / PLINQ
+# Semana 5 · Ejercicio 2: paralelismo con Parallel.For, Parallel.ForEach y PLINQ (obligatorio)
+
+**Rama:** `<alumno>/semana5-ej2` → PR hacia `<alumno>/integration`
 
 ## Objetivo
-Paralelizar operaciones CPU-bound sobre grandes colecciones y aprender patrones para evitar contención.
 
-## Pasos
-1. Genera dataset: `var items = Enumerable.Range(0, N).ToArray();` (N configurable).  
+Paralelizar operaciones de CPU sobre colecciones grandes y aprender patrones para evitar la contención.
+
+## Tareas
+
+1. Genera los datos: `var items = Enumerable.Range(0, N).ToArray();`, con N configurable.
 2. Implementa:
-   - `ProcessSequential(items)` — bucle `foreach`.  
-   - `ProcessParallelForEach(items)` — `Parallel.ForEach` con `localInit`/`localFinally`.  
-   - `ProcessParallelFor(items)` — `Parallel.For` con patrón similar.  
-   - `ProcessPLINQ(items)` — `items.AsParallel().Select(Process).Sum()`.  
-3. Mide tiempos (`Stopwatch`) para N = 10k / 100k / 1M y documenta observaciones.  
-4. BONUS: ejemplo y nota práctica sobre `Parallel.ForEachAsync` (usar cuando el delegado es `async`/I/O-bound).
+   - `ProcessSequential(items)`: bucle `foreach`.
+   - `ProcessParallelForEach(items)`: `Parallel.ForEach` con `localInit`/`localFinally`.
+   - `ProcessParallelFor(items)`: `Parallel.For` con un patrón similar.
+   - `ProcessPLINQ(items)`: `items.AsParallel().Select(Process).Sum()`.
+3. Mide los tiempos con `Stopwatch` para N = 10 000, 100 000 y 1 000 000, y comenta cuándo mejora el paralelismo.
+4. *Bonus:* un ejemplo con `Parallel.ForEachAsync` y una nota de cuándo usarlo (delegado `async`, trabajo de E/S).
 
-## Snippet esencial
+## Fragmento esencial
+
 ```csharp
 long total = 0;
 Parallel.ForEach(items,
@@ -23,9 +28,17 @@ Parallel.ForEach(items,
 );
 ```
 
-## Tests (sugeridos)
-- Comparar igualdad de resultados entre versiones.  
-- Test que muestre contención si implementas una versión naive (sin `Interlocked` o `localInit`).
+## Tests sugeridos
 
-## Entregable
-- Implementación + `README.md` con tablas/tiempos y conclusiones.
+- Todas las versiones dan el mismo resultado.
+- Si haces una versión ingenua (sin `Interlocked` ni `localInit`), muestra la contención o el error que provoca sin que el test sea inestable.
+
+## Entregables
+
+- Código en `curso/Semana5/Ejercicio2/src/` y tests en `curso/Semana5/Ejercicio2/tests/`, en `net10.0`.
+- `curso/Semana5/Ejercicio2/ENTREGA.md` con las tablas de tiempos y tus conclusiones.
+- `dotnet test` pasa y su resumen está en «Cómo se ha comprobado».
+
+## Recursos
+
+- [`curso/Semana5/examples/ParallelExample`](../examples/ParallelExample/README.md)
