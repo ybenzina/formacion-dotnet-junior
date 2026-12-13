@@ -44,9 +44,20 @@ $projects = @(
         Sort-Object FullName
 )
 
+# Tells the following workflow steps how many projects there are ("projects" output).
+function Set-ProjectsOutput([int]$count) {
+    if ($env:GITHUB_OUTPUT) {
+        "projects=$count" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding ascii
+    }
+}
+
+# A student's integration branch has no projects until the first exercise is merged
+# (for example, right after bringing main into it). That is not an error: there is
+# nothing to build or analyze, and the workflow skips those steps.
 if ($projects.Count -eq 0) {
-    Write-Host '::error::No .csproj found in the branch: nothing to build or analyze.'
-    exit 1
+    Write-Host '::notice::No .csproj found in the branch: nothing to build or analyze.'
+    Set-ProjectsOutput 0
+    exit 0
 }
 
 if (Test-Path -LiteralPath $solutionPath) {
@@ -74,4 +85,5 @@ foreach ($project in $projects) {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
+Set-ProjectsOutput $projects.Count
 Write-Host "Solution $Name.slnx with $($projects.Count) project(s)."

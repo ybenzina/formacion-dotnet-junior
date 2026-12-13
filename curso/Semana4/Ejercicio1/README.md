@@ -1,24 +1,24 @@
-# Semana4 – Ejercicio 1: Métodos async y Task (OBLIGATORIO)
+# Semana 4 · Ejercicio 1: métodos async y Task (obligatorio)
 
-**Branch sugerida:** `<git-user>`/semana4-ej1 (por ejemplo: drissbego/semana4-ej1)
+**Rama:** `<alumno>/semana4-ej1` → PR hacia `<alumno>/integration`
 
 ## Objetivo
 
-Practicar `async`/`await` y `Task` implementando un `WebSimulator` que simula descargas y procesamiento de contenido.
+Practicar `async`/`await` y `Task` implementando un `WebSimulator` que simula descargas y procesa su contenido.
 
 ## Tareas
 
-1. Implementar `Task<string> DescargarPaginaAsync(string url)` que simule I/O con `Task.Delay` y devuelva un string.
-2. Implementar `Task<int> ContarPalabrasAsync(string contenido)` que cuente palabras (operación asíncrona).
-3. Implementar `Task<int> ContarPalabrasMultiplesAsync(IEnumerable<string> urls)` que descargue en paralelo y sume palabras usando `Task.WhenAll`.
-4. Escribir tests xUnit asíncronos (`async Task`) que validen los métodos, usando `Assert.Equal(await ..., expected)` y `Theory/InlineData` para varios casos.
+1. `Task<string> DescargarPaginaAsync(string url)`: simula la E/S con `Task.Delay` y devuelve un texto.
+2. `Task<int> ContarPalabrasAsync(string contenido)`: cuenta las palabras de forma asíncrona.
+3. `Task<int> ContarPalabrasMultiplesAsync(IEnumerable<string> urls)`: descarga en paralelo y suma las palabras con `Task.WhenAll`.
+4. Tests xUnit asíncronos (`async Task`) que validen los tres métodos, con `[Theory]`/`[InlineData]` para varios casos.
 
-## Comprobaciones antes de PR
+## Entregables
 
-- `dotnet build` y `dotnet test` deben pasar localmente.
-- Incluir la salida de `dotnet test` en la descripción del PR.
+- Código en `curso/Semana4/Ejercicio1/src/` y tests en `curso/Semana4/Ejercicio1/tests/`, en `net10.0`.
+- `dotnet test` pasa y su resumen está en «Cómo se ha comprobado».
 
-## Entregable
+## Recursos
 
-- Código bajo `curso/Semana4/Ejercicio1/` (o `src/` y `tests/` según aplique).
-- PR: `<git-user>/semana4-ej1` -> `<git-user>/integration`
+- [Implementación de tareas asincrónicas](https://learn.microsoft.com/es-es/training/modules/implement-asynchronous-tasks/)
+- [`docs/Testing-Async-Concurrency.md`](../../../docs/Testing-Async-Concurrency.md)

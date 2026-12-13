@@ -75,7 +75,10 @@ jobs:
       # Los ejercicios están en subcarpetas, cada uno con su proyecto o solución. El script crea
       # CiBuild.slnx en la raíz con todos los .csproj de la rama: nadie la mantiene a mano y un
       # ejercicio nuevo entra en el análisis en cuanto se sube su .csproj.
+      # Si la rama aún no tiene proyectos (integración recién creada o recién actualizada desde
+      # main), el script avisa y el paso siguiente no se ejecuta.
       - name: Generate CI solution
+        id: solution
         shell: powershell
         run: ./.github/scripts/New-CourseSolution.ps1
       # Cada comando comprueba $LASTEXITCODE: en PowerShell un ejecutable que falla no detiene el
@@ -83,13 +86,19 @@ jobs:
       # (Sonar) aunque fallaran la compilación o los tests.
       # DOTNET_ROLL_FORWARD=Major: los tests de proyectos antiguos (net7.0 a net9.0, sin soporte
       # desde el 10/11/2026) se ejecutan con el runtime de .NET 10 instalado arriba.
+      # Exclusiones de SonarQube (el plan gratuito no permite un quality gate propio):
+      # - Cobertura: los Program.cs de consola y los ejercicios sin tests obligatorios (semana 1
+      #   y ejercicio 4 de la semana 4). A partir de la semana 2 los tests sí cuentan.
+      # - Duplicación: los ejercicios que parten de una copia de otro anterior (semana 5 ej. 3 y
+      #   semana 6 ej. 3 copian sus ejercicios de la semana 4).
       - name: Build and analyze
+        if: steps.solution.outputs.projects != '0'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           DOTNET_ROLL_FORWARD: Major
         shell: powershell
         run: |
-          ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"ybenzina_formacion-dotnet-junior" /o:"dotnet-academy" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" /d:sonar.cs.vstest.reportsPaths="**/*.trx"
+          ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"ybenzina_formacion-dotnet-junior" /o:"dotnet-academy" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" /d:sonar.cs.vstest.reportsPaths="**/*.trx" /d:sonar.coverage.exclusions="**/Program.cs,**/curso/Semana1/**,**/curso/Semana4/Ejercicio4/**" /d:sonar.cpd.exclusions="**/curso/Semana5/Ejercicio3/**,**/curso/Semana6/Ejercicio3/**"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet build CiBuild.slnx
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

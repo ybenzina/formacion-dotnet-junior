@@ -1,26 +1,28 @@
-# Semana 3 - Ejercicio 1: Calculadora POO con Tests (OBLIGATORIO)
+# Semana 3 · Ejercicio 1: calculadora POO con tests (obligatorio)
 
-**Branch sugerida:** `semana3-ej1`
+**Rama:** `<alumno>/semana3-ej1` → PR hacia `<alumno>/integration`
 
 ## Objetivo
-Implementar una clase `Calculadora` orientada a objetos con operaciones básicas y avanzadas,
-respetando encapsulación y buenas prácticas. Añadir tests intermedios con xUnit usando `Theory` + `InlineData`.
 
-## Requerimientos mínimos
-- Implementar métodos: `Sumar`, `Restar`, `Multiplicar`, `Dividir` (lanza excepción si divisor 0)
-- Implementar al menos 2 operaciones adicionales: `Potencia`, `RaizCuadrada`, o `Modulo`
-- (Opcional) Llevar contador interno de operaciones (propiedad read-only)
+Implementar una clase `Calculadora` orientada a objetos con operaciones básicas y avanzadas, respetando la encapsulación, y probarla con tests intermedios de xUnit.
 
-## Tests (mínimo)
-- Tests `Fact` para casos especiales (división por cero -> excepción)
-- Tests `Theory` + `InlineData` para múltiples casos de `Sumar` y `Multiplicar`
+## Tareas
+
+1. Métodos `Sumar`, `Restar`, `Multiplicar` y `Dividir`. `Dividir` lanza una excepción si el divisor es 0.
+2. Al menos dos operaciones más, por ejemplo `Potencia`, `RaizCuadrada` o `Modulo`.
+3. Opcional: un contador interno de operaciones expuesto como propiedad de solo lectura.
+4. Tests:
+   - `[Fact]` para los casos especiales (división por cero → excepción).
+   - `[Theory]` con `[InlineData]` para varios casos de `Sumar` y `Multiplicar`.
 
 ## Entregables
-- Código en `src/CalculadoraLib` o en `curso/Semana3/Ejercicio1`
-- Tests en `tests/CalculadoraLib.Tests` o carpeta equivalente
-- PR `Semana3 – Calculadora POO` con salida de `dotnet test` en la descripción
 
-## Verificaciones antes de PR
-- Ejecutar `dotnet build` y `dotnet test`
-- Comprobar la pestaña **PROBLEMS** en Visual Studio y corregir issues relevantes
-- Asegurarse de que no hay bin/obj comiteados (.gitignore)
+- Biblioteca `CalculadoraLib` en `curso/Semana3/Ejercicio1/src/CalculadoraLib/`.
+- Tests en `curso/Semana3/Ejercicio1/tests/CalculadoraLib.Tests/`.
+- Proyectos en `net10.0`; `dotnet test` pasa y su resumen está en «Cómo se ha comprobado».
+- Sin avisos relevantes del editor ni del `.editorconfig` sin revisar, y sin `bin/` ni `obj/` en el PR.
+
+## Recursos
+
+- [`docs/Guia-xUnit-Intermedio.md`](../../../docs/Guia-xUnit-Intermedio.md)
+- [`docs/Semana3-Referencia.md`](../../../docs/Semana3-Referencia.md)

@@ -1,16 +1,22 @@
 ---
 name: Mejora ServicioSaludo
-about: Validaciones y tests adicionales para ServicioSaludo
+about: Validaciones y tests adicionales para ServicioSaludo (opcional)
 title: 'Mejora: ServicioSaludo - validaciones y tests'
-labels: ['mejora','Semana2']
+labels: ['mejora', 'Semana2']
 ---
 
-**Objetivo**: Añadir validaciones (null/empty) y tests para `ServicioSaludo`.
+**Objetivo**: Ampliación opcional de la semana 2. Enunciado: `curso/Semana2/README.md`.
 
 **Tareas**:
 
-- [ ] Implementar manejo null/empty en `ServicioSaludo`.
-- [ ] Añadir tests para null, empty y trim.
-- [ ] Añadir README en `src/*` si falta.
+- [ ] Decidir qué devuelve `Saludar` con `null`, vacío y espacios sobrantes
+- [ ] Implementarlo
+- [ ] Añadir tests para esos casos
+- [ ] Opcional: `README.md` en cada proyecto de `curso/Semana2/MyApp/src/`
 
-**Entregables**: PR con cambios y tests pasando.
+**Entregables**:
+
+- [ ] Cambios en `curso/Semana2/MyApp/`
+- [ ] `dotnet test` pasa; resumen en «Cómo se ha comprobado»
+
+**Rama y PR**: `<alumno>/semana2-mejora` → `<alumno>/integration`.

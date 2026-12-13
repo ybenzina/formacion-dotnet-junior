@@ -39,6 +39,7 @@ Cada push o PR hacia una rama `*/integration` que toque código lanza el check *
 
 - Genera una solución temporal con **todos** los `.csproj` de la rama. No tienes que mantener una solución en la raíz: basta con que cada ejercicio tenga su proyecto.
 - Compila, ejecuta los tests y analiza el código con SonarQube Cloud.
+- En un PR, SonarQube analiza solo lo que cambia tu PR. Su *quality gate* exige cobertura de tests en el código nuevo, salvo en los `Program.cs` de consola y en los ejercicios donde los tests no son obligatorios (semana 1 y ejercicio 4 de la semana 4). Los ejercicios que parten de una copia de otro anterior no cuentan como código duplicado.
 
 Si se pone en rojo, abre el log del check y busca el primer error. Si es de tu código, corrígelo. Si no lo entiendes o parece ajeno a tu cambio, avisa a Yamel en el PR. Los avisos de Sonar y del `.editorconfig` son sugerencias para aprender, no bloqueos, salvo que el enunciado diga otra cosa.
 
@@ -54,10 +55,8 @@ Puedes usar IA, y se espera que lo cuentes en «Uso de IA» del PR. **Nadie te d
 | Semana | Tema |
 | --- | --- |
 | [1](Semana1/README.md) | C# frente a otros lenguajes, entorno y Git |
-| 2 | Git avanzado, solución multiproyecto y primeros tests |
-| 3 | POO en C# y tests intermedios con xUnit |
+| [2](Semana2/README.md) | Git avanzado, solución multiproyecto y primeros tests |
+| [3](Semana3/README.md) | POO en C# y tests intermedios con xUnit |
 | [4](Semana4/README.md) | Asincronía y multihilo |
 | [5](Semana5/README.md) | Tasks, threads y sincronización |
 | [6](Semana6/README.md) | Colecciones concurrentes, LINQ y pipelines |
-
-Las semanas 2 y 3 aún no tienen `README.md` propio: sus ejercicios están en `curso/Semana2/` y `curso/Semana3/`. Sus enunciados se irán alineando con este flujo; mientras tanto, lo que diga esta página sobre ramas y PR prevalece.
