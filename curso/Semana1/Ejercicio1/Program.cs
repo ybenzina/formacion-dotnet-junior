@@ -1,4 +1,5 @@
-﻿// Muestra los dobles del 1 al 5, comprueba el límite de altura y presenta los datos de una figura.
+﻿using Semana1.Ejercicio1;
+// Muestra los dobles del 1 al 5, comprueba el límite de altura y presenta los datos de una figura.
 // 1. Bucle `for`
 Console.WriteLine(new string('-', 40));
 Console.WriteLine("Traducir 3 fragmentos de código Java a C#");

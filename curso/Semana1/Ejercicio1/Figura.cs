@@ -1,16 +1,19 @@
-class Figura
+namespace Semana1.Ejercicio1
 {
-    private readonly string nombre;
-    private readonly int alturaCm;
-
-    public Figura(string nombre, int alturaCm)
+    class Figura
     {
-        this.nombre = nombre;
-        this.alturaCm = alturaCm;
-    }
+        private readonly string nombre;
+        private readonly int alturaCm;
 
-    public void MostrarDatos()
-    {
-        Console.WriteLine($"{nombre} mide {alturaCm} cm.");
+        public Figura(string nombre, int alturaCm)
+        {
+            this.nombre = nombre;
+            this.alturaCm = alturaCm;
+        }
+
+        public void MostrarDatos()
+        {
+            Console.WriteLine($"{nombre} mide {alturaCm} cm.");
+        }
     }
 }
