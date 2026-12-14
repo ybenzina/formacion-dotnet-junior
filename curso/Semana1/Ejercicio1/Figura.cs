@@ -1,6 +1,6 @@
 namespace Semana1.Ejercicio1
 {
-    class Figura
+    sealed class Figura
     {
         private readonly string nombre;
         private readonly int alturaCm;

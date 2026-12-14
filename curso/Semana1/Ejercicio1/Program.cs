@@ -1,4 +1,7 @@
-﻿using Semana1.Ejercicio1;
+﻿// Consola de práctica en español, sin localización a otros idiomas.
+#pragma warning disable CA1303
+
+using Semana1.Ejercicio1;
 // Muestra los dobles del 1 al 5, comprueba el límite de altura y presenta los datos de una figura.
 // 1. Bucle `for`
 Console.WriteLine(new string('-', 40));
@@ -38,3 +41,5 @@ Console.WriteLine(new string('-', 40));
 
 Figura figura = new Figura("Cuervo", 12);
 figura.MostrarDatos();
+
+#pragma warning restore CA1303
