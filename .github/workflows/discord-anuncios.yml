@@ -1,0 +1,78 @@
+# Publica en Discord el resumen de una semana del curso.
+# El mensaje se genera desde curso/SemanaN/README.md: el repositorio sigue siendo la
+# única fuente de verdad y no hay que redactar ni mantener anuncios.
+#
+# Cada alumno tiene su canal privado de anuncios, para avisarle a su ritmo. En un canal
+# privado, @everyone solo avisa a quien tiene acceso: el alumno (y el mentor).
+#
+# Uso: pestaña Actions → «Anuncio de semana en Discord» → Run workflow.
+# Activa «prueba» para ver el mensaje en el resumen de la ejecución sin enviarlo.
+#
+# Secretos (URL del webhook de cada canal):
+# - DISCORD_WEBHOOK_ANUNCIOS_<CANAL>: DISCORD_WEBHOOK_ANUNCIOS_ADRIAN, ..._DRISSBEGO y
+#   ..._GENERAL (canal general, opción GENERAL).
+# Alumno nuevo: crea su canal privado y su webhook, guarda el secreto y añade su nombre
+# (en mayúsculas, igual que en el secreto) a las opciones de «alumno».
+name: Anuncio de semana en Discord
+
+on:
+  workflow_dispatch:
+    inputs:
+      alumno:
+        description: 'Canal de destino: el del alumno, o GENERAL'
+        type: choice
+        required: true
+        options: ['ADRIAN', 'DRISSBEGO', 'GENERAL']
+      semana:
+        description: 'Semana que se anuncia'
+        type: choice
+        required: true
+        options: ['1', '2', '3', '4', '5', '6']
+      nota:
+        description: 'Texto opcional antes del resumen (por ejemplo, fechas o avisos)'
+        type: string
+        required: false
+        default: ''
+      avisar_a_todos:
+        description: 'Mencionar a @everyone (en un canal privado, solo a quien tiene acceso)'
+        type: boolean
+        default: false
+      prueba:
+        description: 'Prueba: genera el mensaje y lo muestra en el resumen, sin enviarlo'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    name: Publish announcement
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Send announcement
+        shell: pwsh
+        env:
+          # Webhook del canal elegido. Si falta el secreto queda vacío y el script falla:
+          # nunca se publica en otro canal.
+          DISCORD_WEBHOOK_URL: ${{ secrets[format('DISCORD_WEBHOOK_ANUNCIOS_{0}', inputs.alumno)] }}
+          DISCORD_SECRET_NAME: ${{ format('DISCORD_WEBHOOK_ANUNCIOS_{0}', inputs.alumno) }}
+          # Las entradas pasan por variables de entorno, nunca interpoladas en el script.
+          ALUMNO: ${{ inputs.alumno }}
+          SEMANA: ${{ inputs.semana }}
+          NOTA: ${{ inputs.nota }}
+          AVISAR: ${{ inputs.avisar_a_todos }}
+          PRUEBA: ${{ inputs.prueba }}
+        run: |
+          if ($env:GITHUB_STEP_SUMMARY) {
+            "Canal: **$env:ALUMNO** (secreto ``$env:DISCORD_SECRET_NAME``)" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          }
+          ./.github/scripts/Send-WeekAnnouncement.ps1 `
+            -Week ([int]$env:SEMANA) `
+            -Note $env:NOTA `
+            -MentionEveryone:($env:AVISAR -eq 'true') `
+            -DryRun:($env:PRUEBA -eq 'true') `
+            -RepoUrl "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY" `
+            -Ref $env:GITHUB_REF_NAME

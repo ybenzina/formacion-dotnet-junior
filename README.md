@@ -1,6 +1,6 @@
 # Formación .NET Junior
 
-Repositorio de formación en C# y .NET. Contiene el plan, los enunciados, los anuncios y el material de apoyo. **No contiene soluciones en `main`.**
+Repositorio de formación en C# y .NET (`ybenzina/formacion-dotnet-junior`). Contiene el plan, los enunciados y el material de apoyo. **No contiene soluciones en `main`.**
 
 - `curso/`: curso de C# y .NET por semanas (`Semana1/` a `Semana6/`), con el plan y los enunciados.
 - `reto/`: las tres partes del reto CourtConnect (`Parte1/` a `Parte3/`).
@@ -10,7 +10,7 @@ Repositorio de formación en C# y .NET. Contiene el plan, los enunciados, los an
 
 ## Curso — C# y .NET (semanas 1 a 6)
 
-Formación intermedia en C# y .NET para desarrolladores con experiencia previa en otros lenguajes (Java, JavaScript, Python…).
+Formación intermedia en C# y .NET (.NET 10, LTS) para desarrolladores con experiencia previa en otros lenguajes (Java, JavaScript/TypeScript, Python…). **Empieza por [`curso/README.md`](curso/README.md)**: entorno, ramas, PR y CI.
 
 Objetivos:
 - Fundamentos de C# y .NET.
@@ -19,7 +19,7 @@ Objetivos:
 - Asincronía y multihilo: tasks, threads y sincronización.
 - Colecciones concurrentes, LINQ y pipelines (`Channel`, `BlockingCollection`).
 
-Las soluciones del curso están en la rama `drissbego/integration`.
+Cada alumno entrega sus ejercicios por PR en su propia rama `<alumno>/integration` (por ejemplo, `drissbego/integration`).
 
 ## Reto CourtConnect (tres partes)
 

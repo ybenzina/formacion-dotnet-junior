@@ -1,6 +1,6 @@
 # Tutor · guide-learning
 
-**v1.1.0 · refined.** Ayuda a Driss a comprender su trabajo sin resolver el ejercicio, en el curso y en el reto. Las pruebas de ejecución siguen pendientes.
+**v1.1.1 · refined.** Ayuda al alumno a comprender su trabajo sin resolver el ejercicio, en el curso y en el reto. Las pruebas de ejecución siguen pendientes.
 
 ## Cuándo usarlo
 
@@ -14,8 +14,8 @@ En un solo PR, instala estos dos ficheros con su cabecera. Se instala en `court-
 
 | Herramienta | Fuente del paquete | Ruta destino | Invocación |
 | --- | --- | --- | --- |
-| Copilot en VS Code | [Agente](v1.1.0/copilot/.github/agents/guide-learning.agent.md) | `.github/agents/guide-learning.agent.md` | Seleccionar `guide-learning` |
-| Claude Code y VS Code Local | [Skill compartido](v1.1.0/claude/.claude/skills/guide-learning/SKILL.md) | `.claude/skills/guide-learning/SKILL.md` | `/guide-learning` |
+| Copilot en VS Code | [Agente](v1.1.1/copilot/.github/agents/guide-learning.agent.md) | `.github/agents/guide-learning.agent.md` | Seleccionar `guide-learning` |
+| Claude Code y VS Code Local | [Skill compartido](v1.1.1/claude/.claude/skills/guide-learning/SKILL.md) | `.claude/skills/guide-learning/SKILL.md` | `/guide-learning` |
 
 No copies los prefijos del paquete. El agente restringe herramientas a lectura y búsqueda; el skill no impone esa restricción técnica. En la práctica, usa el agente en VS Code y el skill en Claude Code.
 

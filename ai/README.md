@@ -1,6 +1,6 @@
 # Referencias de IA del reto
 
-Esta carpeta es la fuente de verdad de las referencias de IA de `DeemSoft/formacion-dotnet-junior`. Se instalan por PR en `DeemSoft/court-connect` y también en este repo (tutor, calidad, documentación, autorrevisión y el revisor del mentor). Su primera instalación queda efectiva al fusionar el PR, según [el registro](REGISTRO.md).
+Esta carpeta es la fuente de verdad de las referencias de IA de `ybenzina/formacion-dotnet-junior`. Se instalan por PR en `DeemSoft/court-connect` y también en este repo (tutor, calidad, documentación, autorrevisión y los revisores del mentor para el curso y el reto). Su primera instalación queda efectiva al fusionar el PR, según [el registro](REGISTRO.md).
 
 ## Qué es cada cosa
 
@@ -16,13 +16,16 @@ El fichero no es el modelo: la herramienta lo carga como instrucciones. Aquí us
 
 | Artefacto | Versión | Estado | Uso |
 | --- | --- | --- | --- |
-| [Tutor](artefactos/tutor/README.md) | 1.1.0 | `refined` | Ayuda gradual en el curso y en el reto; se instala en P2 · Ej5 y en el repo de formación |
-| [Calidad](artefactos/calidad-sonarqube/README.md) | 1.1.0 | `draft` | Corregir issues de SonarQube Cloud: en el reto, desde la Parte III; en el curso, en las ramas de integración |
-| [Documentación](artefactos/documentacion/README.md) | 2.0.0 | `draft` | Documentar según la configuración del repositorio (contrato `version: 2`) |
-| [Revisor del reto](artefactos/revisor-reto/README.md) | 1.2.0 | `draft` | Para Yamel: PR, demos, seguimiento y borradores de Discord |
-| [Autorrevisión del PR](artefactos/autorrevision-pr/README.md) | 1.0.0 | `draft` | Para Driss: revisar su PR con `/check-pr` antes de pedir la revisión |
+| [Tutor](artefactos/tutor/README.md) | 1.1.1 | `refined` | Ayuda gradual en el curso y en el reto; se instala en P2 · Ej5 y en el repo de formación |
+| [Calidad](artefactos/calidad-sonarqube/README.md) | 1.1.1 | `draft` | Corregir issues de SonarQube Cloud: en el reto, desde la Parte III; en el curso, en las ramas de integración |
+| [Documentación](artefactos/documentacion/README.md) | 2.0.1 | `draft` | Documentar según la configuración del repositorio (contrato `version: 2`) |
+| [Revisor del reto](artefactos/revisor-reto/README.md) | 1.2.1 | `draft` | Para Yamel: PR del reto, demos, seguimiento y borradores de Discord |
+| [Revisor del curso](artefactos/revisor-curso/README.md) | 1.0.0 | `draft` | Para Yamel: PR de los ejercicios del curso y borrador del feedback al alumno |
+| [Autorrevisión del PR](artefactos/autorrevision-pr/README.md) | 1.1.0 | `draft` | Para el alumno, en el curso y en el reto: revisar su PR con `/check-pr` antes de pedir la revisión |
 
-No fijan modelo ni SDK. El reto usa .NET 10 en las partes I y II y .NET 11 desde la III.
+No fijan modelo. El curso usa .NET 10; el reto, .NET 10 en las partes I y II y .NET 11 desde la III.
+
+Las versiones 1.2.1, 1.1.1 y 2.0.1 corrigen la cabecera de procedencia, que nombraba `DeemSoft/formacion-dotnet-junior`, un repo que no existe. Las versiones ya publicadas no se reescriben: conservan la cabecera antigua.
 
 ## Cuándo merece la pena
 

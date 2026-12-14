@@ -1,21 +1,44 @@
-# Semana 5 — Tasks, Threads y Sincronización
+# Semana 5: tasks, threads y sincronización
 
-**Objetivo**
-- Reforzar `async/await` y `Task`.
-- Entender `Thread` vs `Task` (incluye `ThreadPool` y *background threads*).
-- Introducir paralelismo para tareas CPU-bound con `Parallel.For` / `Parallel.ForEach` y PLINQ.
-- Trabajar primitivas de sincronización: `lock`, `Monitor`, `Mutex`, `Interlocked`.
-- Reforzar colecciones básicas (`List`, `Dictionary`, `Stack`, `Queue`).
+Antes de empezar, lee [cómo se trabaja en el curso](../README.md): entorno, ramas, PR y CI.
 
-**Entregables obligatorios**
-- `Ej1` — Thread vs Task (+ ThreadPool y background threads)
-- `Ej2` — Parallel.For / Parallel.ForEach / PLINQ (CPU-bound) — con nota sobre `Parallel.ForEachAsync` como *bonus*
-- `Ej3` — Sincronización (añadir `Monitor` y `Mutex` a las variantes ya hechas)
-- `Ej4` — Colecciones básicas (`List`, `Dictionary`, `Stack`, `Queue`)
+## Objetivos
 
-**Convenciones**
-- Ramas: `<git-user>/semana5-ejX` (ej.: `drissbego/semana5-ej1`)
-- PRs contra: `<git-user>/integration`
-- Incluir salida de `dotnet test` en la descripción del PR
+1. Reforzar `async`/`await` y `Task`.
+2. Entender `Thread` frente a `Task`, incluidos el `ThreadPool` y los hilos en segundo plano.
+3. Paralelizar trabajo de CPU con `Parallel.For`, `Parallel.ForEach` y PLINQ.
+4. Conocer las primitivas de sincronización `lock`, `Monitor`, `Mutex` e `Interlocked`.
+5. Repasar las colecciones básicas: `List`, `Dictionary`, `Stack` y `Queue`.
 
-**Recursos de apoyo**: ver `/docs` (LINQ quickref, Channel vs BlockingCollection, Delegados y Expressions, Testing async)
+## Ejercicios
+
+Los cuatro son obligatorios.
+
+| Ejercicio | Qué se hace | Además del código y los tests |
+| --- | --- | --- |
+| [1. Thread frente a Task](Ejercicio1/README.md) | El mismo trabajo con cuatro enfoques y cancelación en la versión `Task` | `ENTREGA.md` con tiempos y observaciones |
+| [2. Paralelismo de CPU](Ejercicio2/README.md) | Secuencial, `Parallel.ForEach`, `Parallel.For` y PLINQ | `ENTREGA.md` con tablas de tiempos y conclusiones |
+| [3. Sincronización](Ejercicio3/README.md) | Añadir `Monitor` y `Mutex` al contador de la semana 4 | `ENTREGA.md` con las diferencias entre primitivas |
+| [4. Colecciones básicas](Ejercicio4/README.md) | `List`, `Dictionary`, `Stack` y `Queue` con casos límite | `ENTREGA.md` con ejemplos y recomendaciones |
+
+En todos: código en `curso/Semana5/EjercicioM/src/` y tests en `curso/Semana5/EjercicioM/tests/`, proyectos `net10.0`. Las explicaciones van en `curso/Semana5/EjercicioM/ENTREGA.md`, no en el `README.md` del enunciado.
+
+Comprobaciones antes de abrir cada PR:
+
+- `dotnet build` y `dotnet test` pasan en local; pega el resumen de `dotnet test` en «Cómo se ha comprobado».
+- Los tests de concurrencia son estables: deben pasar en todas las ejecuciones, también en la CI.
+- Nada de `.Result` ni `.Wait()` en código asíncrono.
+- Avisos del editor y del `.editorconfig` revisados.
+
+## Autoevaluación
+
+- ¿Sabes cuándo usar un `Thread`, el `ThreadPool` o una `Task`?
+- ¿Sabes cuándo el paralelismo mejora el rendimiento y cuándo lo empeora?
+- ¿Sabes en qué se diferencian `lock`, `Monitor`, `Mutex` e `Interlocked`?
+
+## Recursos
+
+- [`curso/Semana5/examples/ParallelExample`](examples/ParallelExample/README.md): ejemplo de `Parallel.ForEach` con `localInit` e `Interlocked`
+- [`docs/Semana5-Snippets.md`](../../docs/Semana5-Snippets.md)
+- [`docs/LINQ-QuickRef.md`](../../docs/LINQ-QuickRef.md)
+- [`docs/Testing-Async-Concurrency.md`](../../docs/Testing-Async-Concurrency.md)

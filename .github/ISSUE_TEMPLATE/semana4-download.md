@@ -1,14 +1,23 @@
 ---
-name: Semana4 - Download Manager (opcional)
+name: Semana 4 - Download Manager (opcional)
 about: Descargador paralelo tolerante a fallos
-title: '[Semana4] Download Manager - Opcional'
-labels: ['Semana4','optional','advanced']
+title: 'Semana 4 – Download Manager (opcional)'
+labels: ['Semana4', 'opcional']
 ---
 
-## Objetivo
-Implementar gestor de descargas paralelo con chunks y reintentos.
+**Objetivo**: Gestor de descargas en paralelo por partes, con reintentos. Enunciado: `curso/Semana4/Ejercicio4/README.md`.
 
-## Checklist
-- [ ] Rama: `<git-user>/semana4-ej4`
-- [ ] dotnet test OK (si aplica)
-- [ ] Documentar cómo simular fallos y reintentos
+**Tareas**:
+
+- [ ] `DownloadManager` con límite de concurrencia
+- [ ] `ChunkedDownloader` con reintentos por parte
+- [ ] Progreso
+
+**Entregables**:
+
+- [ ] `src/` (y tests opcionales en `tests/`) en `curso/Semana4/Ejercicio4/`
+- [ ] En el PR, cómo simular fallos y reintentos
+
+**Tiempo** (estímalo al empezar y apunta el real al cerrar): Horas estimadas: · Horas reales:
+
+**Rama y PR**: `<alumno>/semana4-ej4` → `<alumno>/integration`.

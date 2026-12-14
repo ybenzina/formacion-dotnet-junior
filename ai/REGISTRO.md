@@ -1,16 +1,20 @@
 # Registro de instalaciones
 
-Primera instalación: `revisor-reto`, solicitada por Yamel y copiada en este repo, en `docs/ai-agentes`. Las filas del revisor se han sustituido por la v1.1.0 y, el 20/11, por la v1.2.0, y se han añadido el tutor, calidad, documentación y autorrevisión, todos instalados por Yamel en este repo. Las filas registran los ficheros y hashes de la rama; **quedan efectivas en la rama destino al fusionar el PR que las introduce**. La carga en las herramientas y las pruebas conversacionales están pendientes.
+Primera instalación: `revisor-reto`, solicitada por Yamel y copiada en este repo, en `docs/ai-agentes`. Las filas del revisor se han sustituido por la v1.1.0 y, el 20/11, por la v1.2.0, y se han añadido el tutor, calidad, documentación y autorrevisión, todos instalados por Yamel en este repo. El 13/12 se sustituyen todas por las versiones que corrigen la cabecera de procedencia (revisor del reto 1.2.1, tutor 1.1.1, calidad 1.1.1, documentación 2.0.1), la autorrevisión 1.1.0 para curso y reto, y se añade el revisor del curso 1.0.0. La columna «Repo destino» pasa a `ybenzina/formacion-dotnet-junior`, el nombre real del repo; antes decía `DeemSoft/formacion-dotnet-junior`, que no existe. Las filas registran los ficheros y hashes de la rama; **quedan efectivas en la rama destino al fusionar el PR que las introduce**. La carga en las herramientas y las pruebas conversacionales están pendientes.
+
+Los hashes se calculan sobre la copia de trabajo en Windows con `core.autocrlf=true` (finales CRLF), como en las filas anteriores.
 
 | Artefacto | Versión | Repo destino | Canal | Ruta instalada | Fecha | Quién lo instaló | SHA-256 del fichero instalado |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| revisor-reto | 1.2.0 | DeemSoft/formacion-dotnet-junior | Copilot (agente) | .github/agents/review-challenge.agent.md | 2026-11-20 | Yamel | D536A9132FA6B0863A61677EFA4F380A0E29FC60A372E95737BB76947DA2758A |
-| revisor-reto | 1.2.0 | DeemSoft/formacion-dotnet-junior | Claude Code y VS Code Local (skill) | .claude/skills/review-challenge/SKILL.md | 2026-11-20 | Yamel | 2ACDFF3908F49E8A3DDB371FB45855BAA45A979EBC4596BB5B0921C74D546B49 |
-| tutor | 1.1.0 | DeemSoft/formacion-dotnet-junior | Copilot (agente) | .github/agents/guide-learning.agent.md | 2026-11-01 | Yamel | 5ECF9090CB4D94B0326C617F4D5C629E6417B2E6CCFAD8900F971BEC9966AC86 |
-| tutor | 1.1.0 | DeemSoft/formacion-dotnet-junior | Claude Code y VS Code Local (skill) | .claude/skills/guide-learning/SKILL.md | 2026-11-01 | Yamel | 9694BB99F40E24F4DEE86171A7E5F46587CE9CD657C8A15785C6E33B1517888F |
-| calidad-sonarqube | 1.1.0 | DeemSoft/formacion-dotnet-junior | Claude Code y VS Code Local (skill) | .claude/skills/fix-quality/SKILL.md | 2026-11-01 | Yamel | 07535BB061B4D6A6D6A285CBB0D89F45D56876B299802CAD2374F401A43EB01C |
-| documentacion | 2.0.0 | DeemSoft/formacion-dotnet-junior | Claude Code y VS Code Local (skill) | .claude/skills/document-repo/SKILL.md | 2026-11-01 | Yamel | 1FD77122C53AD05C6A8D00697C71B2669D3506A3FBC4409F6EFA1DA40FAD4F0E |
-| autorrevision-pr | 1.0.0 | DeemSoft/formacion-dotnet-junior | Claude Code y VS Code Local (skill) | .claude/skills/check-pr/SKILL.md | 2026-11-01 | Yamel | 93E32AF1928F0C0DED26862A0E8D958FE49573E3C4C012AE4A96DF27F9CFAD44 |
+| revisor-reto | 1.2.1 | ybenzina/formacion-dotnet-junior | Copilot (agente) | .github/agents/review-challenge.agent.md | 2026-12-13 | Yamel | 722198235BFFE9AED75BBBD722988C8B1F7E4B46AA6ED081DF957391BCA4586D |
+| revisor-reto | 1.2.1 | ybenzina/formacion-dotnet-junior | Claude Code y VS Code Local (skill) | .claude/skills/review-challenge/SKILL.md | 2026-12-13 | Yamel | 223B1AFCB4D518E652AC4CC9F44C8F26216D04E452B51BB4D1E8DDE92C7ECCEF |
+| revisor-curso | 1.0.0 | ybenzina/formacion-dotnet-junior | Copilot (agente) | .github/agents/review-course.agent.md | 2026-12-13 | Yamel | 789BD2FB1548C7715647320157E12FDA71A4850ACC5D709B7F22F02121B9649E |
+| revisor-curso | 1.0.0 | ybenzina/formacion-dotnet-junior | Claude Code y VS Code Local (skill) | .claude/skills/review-course/SKILL.md | 2026-12-13 | Yamel | F68444B7B4D2FE48A8EB9F5C96DBF07BD6A936BA106FD8D9207CB1A0FD13B407 |
+| tutor | 1.1.1 | ybenzina/formacion-dotnet-junior | Copilot (agente) | .github/agents/guide-learning.agent.md | 2026-12-13 | Yamel | 2B6E978DDF6DDE431EE4210FFF35DCC9C911E9475CE941D2164D010BB73024BD |
+| tutor | 1.1.1 | ybenzina/formacion-dotnet-junior | Claude Code y VS Code Local (skill) | .claude/skills/guide-learning/SKILL.md | 2026-12-13 | Yamel | D8E2E03A0646673893C009A3EA98D3544B1FB9511C815D20CED1B184C2CCE688 |
+| calidad-sonarqube | 1.1.1 | ybenzina/formacion-dotnet-junior | Claude Code y VS Code Local (skill) | .claude/skills/fix-quality/SKILL.md | 2026-12-13 | Yamel | BA544EB6903B1C3A9DFC2984F3257A110EC98D5C111DFBD8ABE1EFC247E5FD30 |
+| documentacion | 2.0.1 | ybenzina/formacion-dotnet-junior | Claude Code y VS Code Local (skill) | .claude/skills/document-repo/SKILL.md | 2026-12-13 | Yamel | F828FA0F269FBDD94405A98CB5CF68B49793C76C938F4FA9BB5E2A9EC1E4C48A |
+| autorrevision-pr | 1.1.0 | ybenzina/formacion-dotnet-junior | Claude Code y VS Code Local (skill) | .claude/skills/check-pr/SKILL.md | 2026-12-13 | Yamel | CE2682EB93F78C6650E6E518CAFCB71ADD4946732D81451C7405F3916A08045E |
 
 <!-- Ejemplo ficticio; sustituir los marcadores por datos comprobados, no descomentar tal cual.
 | tutor | 1.0.0 | DeemSoft/court-connect | Copilot (agente) | .github/agents/guide-learning.agent.md | AAAA-MM-DD | persona instaladora | hash SHA-256 real de 64 caracteres |

@@ -1,6 +1,6 @@
 # Documentación · document-repo
 
-**v2.0.0 · draft.** Un skill configurable para documentación funcional, técnica y de código (cabeceras XML y comentarios del porqué). Sin modelo ni versión de .NET fijados. Pruebas de ejecución pendientes. El contrato de configuración cambió respecto a la v1: mira [cómo migrar](#migrar-desde-version-1).
+**v2.0.1 · draft.** Un skill configurable para documentación funcional, técnica y de código (cabeceras XML y comentarios del porqué). Sin modelo ni versión de .NET fijados. Pruebas de ejecución pendientes. El contrato de configuración cambió respecto a la v1: mira [cómo migrar](#migrar-desde-version-1).
 
 ## Cuándo usarlo
 
@@ -10,7 +10,7 @@ Lee código, pruebas, specs y `docs/domain.md`; los huecos quedan como **[por co
 
 ## Instalación
 
-Copia el [skill](v2.0.0/claude/.claude/skills/document-repo/SKILL.md) con su cabecera mediante PR:
+Copia el [skill](v2.0.1/claude/.claude/skills/document-repo/SKILL.md) con su cabecera mediante PR:
 
 | Motores | Ruta destino | Invocación |
 | --- | --- | --- |
@@ -24,8 +24,8 @@ Comprueba [SHA-256](../../README.md#deriva-y-sha-256) y actualiza [REGISTRO.md](
 
 La configuración vive en **`docs/documentacion.config.yml`**. Si falta, el skill pregunta y propone crearla antes de documentar. Los ejemplos no se activan automáticamente:
 
-- [CourtConnect](v2.0.0/ejemplos/court-connect.yml): funcional en español en `docs/`, técnica en inglés en `docs/technical/`, código (XML y comentarios) en inglés.
-- [Entrega ficticia](v2.0.0/ejemplos/client-delivery.yml): los tres tipos en catalán.
+- [CourtConnect](v2.0.1/ejemplos/court-connect.yml): funcional en español en `docs/`, técnica en inglés en `docs/technical/`, código (XML y comentarios) en inglés.
+- [Entrega ficticia](v2.0.1/ejemplos/client-delivery.yml): los tres tipos en catalán.
 
 **Solo cambia el YAML, no el skill.** Cada campo lleva un comentario. Adapta las rutas de ejemplo a proyectos que existan en el destino.
 
@@ -66,6 +66,6 @@ El contrato 1 tenía cuatro tipos (`functional`, `technical`, `xml`, `comments`)
 
 ## Validación y mantenimiento
 
-Ejecuta [los casos fijos](v2.0.0/pruebas.md) y uno propio en Claude Code y VS Code Local. Contrasta textos con sus fuentes y revisa idioma y salida. Para las cabeceras XML, compara CS1591 y CS1574 antes y después.
+Ejecuta [los casos fijos](v2.0.1/pruebas.md) y uno propio en Claude Code y VS Code Local. Contrasta textos con sus fuentes y revisa idioma y salida. Para las cabeceras XML, compara CS1591 y CS1574 antes y después.
 
 Publica mejoras en esta fuente con nueva versión y CHANGELOG. Instalar esa versión y actualizar el registro son pasos posteriores.
