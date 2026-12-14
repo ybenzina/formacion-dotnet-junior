@@ -1,5 +1,5 @@
 ---
-# Fuente: DeemSoft/formacion-dotnet-junior · ai/artefactos/documentacion · v2.0.0. No se edita aquí: los cambios van por PR a la fuente
+# Fuente: ybenzina/formacion-dotnet-junior · ai/artefactos/documentacion · v2.0.1. No se edita aquí: los cambios van por PR a la fuente
 name: document-repo
 description: Documenta comportamiento y contratos existentes según docs/documentacion.config.yml, sin inventar requisitos ni cambiar lógica.
 user-invocable: true

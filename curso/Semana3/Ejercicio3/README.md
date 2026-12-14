@@ -1,17 +1,19 @@
-# Semana 3 - Ejercicio 3: Banco simple con cuentas (OPCIONAL)
+# Semana 3 · Ejercicio 3: banco simple (opcional)
 
-**Branch sugerida:** `semana3-ej3`
+**Rama:** `<alumno>/semana3-ej3` → PR hacia `<alumno>/integration`
 
 ## Objetivo
-Modelar `CuentaBancaria` y subclases (`CuentaAhorro`, `CuentaCorriente`) con operaciones de `Ingresar`, `Retirar`, `Transferir`.
-Validar excepciones por saldo insuficiente y políticas simples.
 
-## Requerimientos mínimos
-- Implementar clases con encapsulación adecuada.
-- Lanzar excepción en caso de saldo insuficiente al retirar.
-- Tests que verifiquen transferencias y errores.
+Modelar `CuentaBancaria` y sus subclases `CuentaAhorro` y `CuentaCorriente`, con las operaciones `Ingresar`, `Retirar` y `Transferir`. Practicar herencia, encapsulación y excepciones.
+
+## Tareas
+
+1. Clases con una encapsulación adecuada: el saldo no se modifica desde fuera sin pasar por las operaciones.
+2. `Retirar` lanza una excepción si el saldo es insuficiente.
+3. Tests de transferencias y de los casos de error.
 
 ## Entregables
-- Código en `src/Banco` o `curso/Semana3/Ejercicio3`
-- Tests en `tests/Banco.Tests`
-- PR `Semana3 – Banco simple` (opcional)
+
+- Biblioteca `Banco` en `curso/Semana3/Ejercicio3/src/Banco/`.
+- Tests en `curso/Semana3/Ejercicio3/tests/Banco.Tests/`.
+- Proyectos en `net10.0`; `dotnet test` pasa y su resumen está en «Cómo se ha comprobado».

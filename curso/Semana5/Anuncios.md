@@ -1,3 +1,5 @@
+> **Texto histórico.** Es el anuncio que se publicó en Discord en su día y no se actualiza. La referencia vigente son los `README.md` de la semana y de cada ejercicio, y [cómo se trabaja en el curso](../README.md). Si algo no coincide, manda el README.
+
 # 📢 Semana 5 – Tasks, Threads y Sincronización
 
 **🎯 Objetivo de la semana**  

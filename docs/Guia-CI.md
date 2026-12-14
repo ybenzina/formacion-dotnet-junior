@@ -82,9 +82,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup .NET SDK
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x' # Cambiar a '9.0.x' si queréis usar .NET 9
+          dotnet-version: '10.0.x' # .NET 10 (LTS); usad la misma versión que el TargetFramework de los proyectos
 
       - name: Restore dependencies
         run: dotnet restore
@@ -111,6 +111,6 @@ Añadir workflow CI: build y tests automáticos.
 - [ ] `dotnet test` OK (adjuntar salida o captura)
 
 ## Notas
-- SDK usado en CI: .NET 8 (actions/setup-dotnet@v3 con '8.0.x').
-- Si los proyectos apuntan a otra versión (net9.0), actualizar `dotnet-version`.
+- SDK usado en CI: .NET 10 (actions/setup-dotnet@v4 con '10.0.x').
+- Si los proyectos apuntan a otra versión, actualizar `dotnet-version` (o usar `global-json-file: global.json`).
 ```

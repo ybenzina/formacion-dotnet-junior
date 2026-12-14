@@ -5,6 +5,7 @@ name: CI-Build
 # Solo se analiza el código de las ramas de integración (`<alumno>/integration`):
 # - push y PR hacia esas ramas, nunca hacia main (en main solo hay enunciados y material);
 # - y solo si el cambio toca código o configuración de compilación: los cambios de documentación no lo lanzan.
+# La solución se genera en cada ejecución (ver .github/scripts/New-CourseSolution.ps1).
 # Ojo: este filtro por rutas sirve aquí porque el check no es obligatorio. En un repo con el check
 # obligatorio para fusionar (como court-connect), un PR que solo toque documentación se quedaría esperando.
 on:
@@ -22,6 +23,7 @@ on:
       - '**/global.json'
       - '.editorconfig'
       - '.github/workflows/build.yml'
+      - '.github/scripts/**'
   pull_request:
     types: [opened, synchronize, reopened]
     branches:
@@ -37,19 +39,20 @@ on:
       - '**/global.json'
       - '.editorconfig'
       - '.github/workflows/build.yml'
+      - '.github/scripts/**'
 jobs:
   build:
     name: Build and analyze
     runs-on: windows-latest
     steps:
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: 17
-          distribution: 'zulu' # Alternative distribution options are available.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
+      # SDK fijo: no depender del que traiga la imagen del runner. El curso usa .NET 10 (LTS).
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
       - name: Cache SonarQube Cloud packages
         uses: actions/cache@v4
         with:
@@ -69,12 +72,39 @@ jobs:
         run: |
           New-Item -Path ${{ runner.temp }}\scanner -ItemType Directory
           dotnet tool update dotnet-sonarscanner --tool-path ${{ runner.temp }}\scanner
+      # Los ejercicios están en subcarpetas, cada uno con su proyecto o solución. El script crea
+      # CiBuild.slnx en la raíz con todos los .csproj de la rama: nadie la mantiene a mano y un
+      # ejercicio nuevo entra en el análisis en cuanto se sube su .csproj.
+      # Si la rama aún no tiene proyectos (integración recién creada o recién actualizada desde
+      # main), el script avisa y el paso siguiente no se ejecuta.
+      - name: Generate CI solution
+        id: solution
+        shell: powershell
+        run: ./.github/scripts/New-CourseSolution.ps1
+      # Cada comando comprueba $LASTEXITCODE: en PowerShell un ejecutable que falla no detiene el
+      # script y, sin estas comprobaciones, el paso tomaría el resultado del último comando
+      # (Sonar) aunque fallaran la compilación o los tests.
+      # DOTNET_ROLL_FORWARD=Major: los tests de proyectos antiguos (net7.0 a net9.0, sin soporte
+      # desde el 10/11/2026) se ejecutan con el runtime de .NET 10 instalado arriba.
+      # Exclusiones de SonarQube (el plan gratuito no permite un quality gate propio):
+      # - Análisis: .github/ y docs/ (scripts de la CI y del scaffold del reto): no son código de los
+      #   alumnos y sus .ps1 contaban como código nuevo sin cobertura y duplicado.
+      # - Cobertura: los Program.cs de consola y los ejercicios sin tests obligatorios (semana 1
+      #   y ejercicio 4 de la semana 4). A partir de la semana 2 los tests sí cuentan.
+      # - Duplicación: los ejercicios que parten de una copia de otro anterior (semana 5 ej. 3 y
+      #   semana 6 ej. 3 copian sus ejercicios de la semana 4).
       - name: Build and analyze
+        if: steps.solution.outputs.projects != '0'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          DOTNET_ROLL_FORWARD: Major
         shell: powershell
         run: |
-          ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"ybenzina_formacion-dotnet-junior" /o:"dotnet-academy" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" /d:sonar.cs.vstest.reportsPaths="**/*.trx"
-          dotnet build
-          dotnet test --no-build "--collect:XPlat Code Coverage;Format=opencover" --results-directory ./TestResults --logger "trx"
+          ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"ybenzina_formacion-dotnet-junior" /o:"dotnet-academy" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" /d:sonar.cs.vstest.reportsPaths="**/*.trx" /d:sonar.exclusions="**/.github/**,**/docs/**" /d:sonar.coverage.exclusions="**/Program.cs,**/curso/Semana1/**,**/curso/Semana4/Ejercicio4/**" /d:sonar.cpd.exclusions="**/curso/Semana5/Ejercicio3/**,**/curso/Semana6/Ejercicio3/**"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build CiBuild.slnx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet test CiBuild.slnx --no-build "--collect:XPlat Code Coverage;Format=opencover" --results-directory ./TestResults --logger "trx"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ${{ runner.temp }}\scanner\dotnet-sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

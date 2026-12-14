@@ -1,5 +1,5 @@
 ---
-# Fuente: DeemSoft/formacion-dotnet-junior · ai/artefactos/calidad-sonarqube · v1.1.0. No se edita aquí: los cambios van por PR a la fuente
+# Fuente: ybenzina/formacion-dotnet-junior · ai/artefactos/calidad-sonarqube · v1.1.1. No se edita aquí: los cambios van por PR a la fuente
 name: fix-quality
 description: Inventaría y corrige issues .NET de SonarQube Cloud por lotes, con tres paradas humanas. En el reto, solo desde la Parte III; en el curso, en las ramas de integración del repo de formación.
 user-invocable: true

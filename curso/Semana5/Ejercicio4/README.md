@@ -1,12 +1,19 @@
-# Semana5 — Ejercicio 4: Colecciones básicas (List, Dictionary, Stack, Queue)
+# Semana 5 · Ejercicio 4: colecciones básicas (obligatorio, ligero)
+
+**Rama:** `<alumno>/semana5-ej4` → PR hacia `<alumno>/integration`
 
 ## Objetivo
-Reforzar APIs básicas de colecciones y casos límite antes de pasar a colecciones concurrentes.
+
+Repasar las API de las colecciones básicas y sus casos límite antes de pasar a las colecciones concurrentes.
 
 ## Tareas
-- `ListUtil`: ejemplos de `Add`, `Remove`, `Sort`, `Find` con tests.  
-- `DictUtil`: `TryGetValue`, manejo de claves duplicadas, actualización.  
-- `Stack/Queue`: `Push/Pop`, `Enqueue/Dequeue`, `Try` patterns y tests para vacíos.
 
-## Entregable
-- Código y tests, README con ejemplos y recomendaciones.
+- `ListUtil`: ejemplos de `Add`, `Remove`, `Sort` y `Find`, con tests.
+- `DictUtil`: `TryGetValue`, claves duplicadas y actualización.
+- `Stack` y `Queue`: `Push`/`Pop`, `Enqueue`/`Dequeue`, los métodos `Try…` y tests con colecciones vacías.
+
+## Entregables
+
+- Código en `curso/Semana5/Ejercicio4/src/` y tests en `curso/Semana5/Ejercicio4/tests/`, en `net10.0`.
+- `curso/Semana5/Ejercicio4/ENTREGA.md` con ejemplos y recomendaciones.
+- `dotnet test` pasa y su resumen está en «Cómo se ha comprobado».
