@@ -21,7 +21,10 @@ int Factorial(int n)
     return n * Factorial(n - 1);
 }
 
-Console.WriteLine(Factorial(5));
+Console.WriteLine($"Factorial(5) = {Factorial(5)}");
+Console.WriteLine($"Factorial(-3) = {Factorial(-3)}");
+Console.WriteLine($"Factorial(13) = {Factorial(13)}");
+Console.WriteLine($"Factorial(20) = {Factorial(20)}");
 
 // 3. Número primo (`bool EsPrimo(int n)
 bool EsPrimo(int n)
