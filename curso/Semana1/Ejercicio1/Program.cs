@@ -1,5 +1,4 @@
-﻿// # Semana 1 - Ejercicio 1: Comparativa Java → C#
-
+﻿// Muestra los dobles del 1 al 5, comprueba el límite de altura y presenta los datos de una figura.
 // 1. Bucle `for`
 Console.WriteLine(new string('-', 40));
 Console.WriteLine("Traducir 3 fragmentos de código Java a C#");
@@ -19,15 +18,16 @@ Console.WriteLine(new string('-', 40));
 Console.WriteLine("2. Condicional `if/else`");
 Console.WriteLine(new string('-', 40));
 
-int alturaCm = 12;
-
-if (alturaCm <= 12)
+foreach (int alturaCm in new[] { 12, 13 })
 {
-    Console.WriteLine("La figura cabe.");
-}
-else
-{
-    Console.WriteLine("La figura supera el límite.");
+    if (alturaCm <= 12)
+    {
+        Console.WriteLine($"{alturaCm} cm: la figura cabe.");
+    }
+    else
+    {
+        Console.WriteLine($"{alturaCm} cm: la figura supera el límite.");
+    }
 }
 
 // 3. Definición de clase simple

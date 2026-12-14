@@ -1,7 +1,7 @@
 class Figura
 {
-    private string nombre;
-    private int alturaCm;
+    private readonly string nombre;
+    private readonly int alturaCm;
 
     public Figura(string nombre, int alturaCm)
     {
