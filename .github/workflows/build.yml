@@ -90,7 +90,9 @@ jobs:
       # - Análisis: .github/ y docs/ (scripts de la CI y del scaffold del reto): no son código de los
       #   alumnos y sus .ps1 contaban como código nuevo sin cobertura y duplicado.
       # - Cobertura: los Program.cs de consola y los ejercicios sin tests obligatorios (semana 1
-      #   y ejercicio 4 de la semana 4). A partir de la semana 2 los tests sí cuentan.
+      #   y ejercicio 4 de la semana 4). A partir de la semana 2 los tests sí cuentan, salvo el
+      #   código de curso/Semana2/MyApp/src: lo crea el ejercicio 2, sin tests obligatorios, y el
+      #   ejercicio 3 le añade los tests en la misma solución.
       # - Duplicación: los ejercicios que parten de una copia de otro anterior (semana 5 ej. 3 y
       #   semana 6 ej. 3 copian sus ejercicios de la semana 4).
       - name: Build and analyze
@@ -100,7 +102,7 @@ jobs:
           DOTNET_ROLL_FORWARD: Major
         shell: powershell
         run: |
-          ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"ybenzina_formacion-dotnet-junior" /o:"dotnet-academy" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" /d:sonar.cs.vstest.reportsPaths="**/*.trx" /d:sonar.exclusions="**/.github/**,**/docs/**" /d:sonar.coverage.exclusions="**/Program.cs,**/curso/Semana1/**,**/curso/Semana4/Ejercicio4/**" /d:sonar.cpd.exclusions="**/curso/Semana5/Ejercicio3/**,**/curso/Semana6/Ejercicio3/**"
+          ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"ybenzina_formacion-dotnet-junior" /o:"dotnet-academy" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" /d:sonar.cs.vstest.reportsPaths="**/*.trx" /d:sonar.exclusions="**/.github/**,**/docs/**" /d:sonar.coverage.exclusions="**/Program.cs,**/curso/Semana1/**,**/curso/Semana2/MyApp/src/**,**/curso/Semana4/Ejercicio4/**" /d:sonar.cpd.exclusions="**/curso/Semana5/Ejercicio3/**,**/curso/Semana6/Ejercicio3/**"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet build CiBuild.slnx
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
