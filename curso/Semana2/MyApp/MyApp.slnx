@@ -3,4 +3,7 @@
     <Project Path="src/MyApp.Console/MyApp.Console.csproj" />
     <Project Path="src/MyApp.Core/MyApp.Core.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MyApp.Core.Tests/MyApp.Core.Tests.csproj" />
+  </Folder>
 </Solution>
